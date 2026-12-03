@@ -155,3 +155,17 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Frens game ---
+# Raw AI-generated models (0.6-5M tris, >100MB each). Keep backed up elsewhere;
+# optimized copies live in game/assets/models.
+assets/3d/
+.DS_Store
+# Godot
+.godot/
+*.import.tmp
+export/
+tools/blender/logs/
+# Textures Godot extracts from the .glb files on import (regenerated automatically)
+game/assets/models/*.png
+game/assets/models/*.png.import
