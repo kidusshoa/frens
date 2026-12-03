@@ -1,22 +1,31 @@
 class_name Player
 extends CharacterBody3D
 ## Fren. Moves relative to the camera; double-jump comes from the Shoes of the Gospel of Peace.
+## Animations come from fren_animated.glb (made by tools/blender/rig_fren.py).
 
 signal hp_changed(hp: int, max_hp: int)
+signal hidden_changed(hidden: bool)
 
-@export var run_speed := 6.5
+const LOOPING := ["idle", "walk", "run", "hide", "sneak"]
+
+@export var run_speed := 5.0
 @export var sprint_multiplier := 1.35
+@export var sneak_multiplier := 0.4
+@export var walk_run_threshold := 3.2   ## m/s: below this the walk cycle plays, above it the run
 @export var jump_velocity := 8.0
 @export var gravity := 22.0
 @export var turn_speed := 12.0
 @export var max_hp := 100
 
 var hp := 100
+var hidden := false   ## crouched and sneaking: enemies see much less far
 var _air_jumps := 0
+var _action_until := 0.0   ## an attack animation owns the body until this time
 
 @onready var visual: Node3D = $Visual
 @onready var cam_rig: CameraRig = $CameraRig
 @onready var combat: Combat = $Combat
+@onready var anim: AnimationPlayer = visual.find_child("AnimationPlayer", true, false)
 
 
 func _ready() -> void:
@@ -24,13 +33,24 @@ func _ready() -> void:
 	hp = max_hp
 	cam_rig.target = self
 	cam_rig.view_changed.connect(func(pov: bool) -> void: visual.visible = not pov)
+	if anim:
+		for n in LOOPING:
+			if anim.has_animation(n):
+				anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
 	hp_changed.emit(hp, max_hp)
 
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := cam_rig.yaw_basis() * Vector3(input.x, 0, input.y)
-	var speed := run_speed * (sprint_multiplier if Input.is_action_pressed("sprint") else 1.0)
+	var speed := run_speed
+	if hidden:
+		speed *= sneak_multiplier
+	elif Input.is_action_pressed("sprint"):
+		speed *= sprint_multiplier
+
+	if Input.is_action_just_pressed("hide"):
+		set_hidden(not hidden)
 
 	if is_on_floor():
 		_air_jumps = 1 if Game.has_armor("shoes") else 0
@@ -40,9 +60,12 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		if is_on_floor():
 			velocity.y = jump_velocity
+			set_hidden(false)
+			_replay("jump")
 		elif _air_jumps > 0:
 			_air_jumps -= 1
 			velocity.y = jump_velocity * 0.9
+			_replay("jump")
 
 	var accel := 40.0 if is_on_floor() else 12.0
 	velocity.x = move_toward(velocity.x, dir.x * speed, accel * delta)
@@ -52,18 +75,87 @@ func _physics_process(delta: float) -> void:
 	# Models face +Z. In POV, face where the camera looks; otherwise face movement.
 	if cam_rig.pov:
 		visual.rotation.y = cam_rig.yaw + PI
-	elif dir.length() > 0.1:
+	elif dir.length() > 0.1 and not _in_action():
 		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(dir.x, dir.z), turn_speed * delta)
 
 	if Input.is_action_just_pressed("emote"):
 		_emote()
 
+	_update_animation()
+
 	if global_position.y < -30:   # fell off the map
 		die()
 
 
+# --- Animation ------------------------------------------------------------
+
+func _update_animation() -> void:
+	if not anim or _in_action():
+		return
+	var flat := Vector2(velocity.x, velocity.z).length()
+	var want := "idle"
+	var rate := 1.0
+	if not is_on_floor():
+		want = "jump"
+	elif hidden:
+		want = "sneak" if flat > 0.3 else "hide"
+		rate = clampf(flat / 1.2, 0.6, 1.6) if flat > 0.3 else 1.0
+	elif flat > walk_run_threshold:
+		want = "run"
+		rate = flat / 5.0
+	elif flat > 0.3:
+		want = "walk"
+		rate = flat / 2.2
+	anim.speed_scale = rate
+	if anim.assigned_animation != want:
+		anim.play(want, 0.15)
+
+
+func _replay(anim_name: String) -> void:
+	if anim and anim.has_animation(anim_name) and not _in_action():
+		anim.speed_scale = 1.0
+		anim.play(anim_name, 0.08)
+		anim.seek(0.0, true)
+
+
+## Play a one-shot body animation (attacks). Returns its length in seconds.
+func play_action(anim_name: String) -> float:
+	if not anim or not anim.has_animation(anim_name):
+		return 0.0
+	var length := anim.get_animation(anim_name).length
+	anim.speed_scale = 1.0
+	anim.play(anim_name, 0.06)
+	anim.seek(0.0, true)
+	_action_until = _now() + length
+	set_hidden(false)
+	return length
+
+
+func _in_action() -> bool:
+	return _now() < _action_until
+
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+# --- State ----------------------------------------------------------------
+
+func set_hidden(value: bool) -> void:
+	if hidden == value:
+		return
+	hidden = value
+	hidden_changed.emit(hidden)
+
+
 func facing() -> Vector3:
 	return visual.global_basis.z
+
+
+func face_toward(point: Vector3) -> void:
+	var d := point - global_position
+	if Vector2(d.x, d.z).length() > 0.01 and not cam_rig.pov:
+		visual.rotation.y = atan2(d.x, d.z)
 
 
 func take_damage(amount: int) -> void:
@@ -86,9 +178,8 @@ func die() -> void:
 	get_tree().reload_current_scene.call_deferred()
 
 
-## A smug little hop-and-spin. Laughter breaks the Feed's trance (cages listen for "emote").
+## A smug little hop. Laughter breaks the Feed's trance (cages listen for "emote").
 func _emote() -> void:
 	var t := create_tween()
 	t.tween_property(visual, "position:y", 0.4, 0.15)
-	t.parallel().tween_property(visual, "rotation:y", visual.rotation.y + TAU, 0.4)
 	t.tween_property(visual, "position:y", 0.0, 0.15)

@@ -7,6 +7,7 @@ var _toast := Label.new()
 var _crosshair := Label.new()
 var _hp := "100/100"
 var _weapon := "Dagger"
+var _hidden := false
 var _toast_tween: Tween
 
 
@@ -44,12 +45,14 @@ func _connect_player() -> void:
 		return
 	player.hp_changed.connect(func(hp: int, mx: int) -> void: _hp = "%d/%d" % [hp, mx])
 	player.combat.weapon_changed.connect(func(w: String) -> void: _weapon = w)
+	player.hidden_changed.connect(func(h: bool) -> void: _hidden = h)
 	player.cam_rig.view_changed.connect(func(pov: bool) -> void: _crosshair.visible = pov)
 	Game.toast_requested.connect(_show_toast)
 
 
 func _process(_delta: float) -> void:
-	_status.text = "HP %s   |   %s   |   Frens freed: %d" % [_hp, _weapon, Game.freed_frens.size()]
+	_status.text = "HP %s   |   %s   |   Frens freed: %d%s" % [_hp, _weapon, Game.freed_frens.size(),
+			"   |   HIDDEN" if _hidden else ""]
 	_prompt.text = Game.prompt_text
 
 

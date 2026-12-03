@@ -89,6 +89,7 @@ func _setup_input() -> void:
 	_bind("swap_weapon", [KEY_Q])
 	_bind("toggle_view", [KEY_V])
 	_bind("emote", [KEY_E])
+	_bind("hide", [KEY_C])
 
 
 func _bind(action: String, keys: Array, deadzone := 0.5) -> void:
