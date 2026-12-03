@@ -169,3 +169,4 @@ tools/blender/logs/
 # Textures Godot extracts from the .glb files on import (regenerated automatically)
 game/assets/models/*.png
 game/assets/models/*.png.import
+__pycache__/
