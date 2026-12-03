@@ -75,6 +75,18 @@ func _lowtown_tour() -> void:
 	await _wait(30)
 	print("[autotest] freed: ", Game.freed_frens)
 	await _shot("L06_plaza")
+	# Fren falls far from the start: he must get up at the last checkpoint (the freed fren), same map.
+	await _teleport(Vector3(0, 0.2, -66))
+	_player().take_damage(40)
+	await _wait(8)
+	await _shot("L12_hurt")
+	_player().take_damage(500)
+	await _wait(40)
+	await _shot("L13_fallen")
+	await get_tree().create_timer(2.5).timeout
+	print("[autotest] got up at ", _player().global_position, " in ", get_tree().current_scene.name,
+			" hp ", _player().hp, " (checkpoint ", Game.checkpoint.get("pos"), ")")
+	await _shot("L14_got_up")
 	await _teleport(Vector3(-18, 0.2, -55))
 	await _teleport(Vector3(-21, 0.2, -52), PI * 0.75)
 	for _i in 2:   # dagger -> handgun -> rifle
@@ -83,6 +95,13 @@ func _lowtown_tour() -> void:
 	await _tap("attack")
 	await _wait(5)
 	await _shot("L07_rifle")
+	await _tap("map")   # full map, mid-run: some frens freed, some items taken
+	await _wait(10)
+	print("[autotest] map open: ", get_tree().paused)
+	await _shot("L11_world_map")
+	await _tap("map")
+	await _wait(5)
+	print("[autotest] map closed, paused: ", get_tree().paused)
 	await _teleport(Vector3(0, 0.2, -66))
 	var atmo := get_tree().current_scene.get_node("Atmosphere") as Atmosphere
 	atmo.strike()

@@ -46,3 +46,6 @@ func _open_cage(announce: bool) -> void:
 			t.tween_property(fren, "position:y", 0.0, 0.25)
 	if announce:
 		Game.free_fren(fren_id, display_name)
+		var p := get_tree().get_first_node_in_group("player") as Node3D
+		if p:
+			Game.set_checkpoint(p.global_position)   # if Fren falls later, he gets up here

@@ -75,6 +75,9 @@ func _take() -> void:
 	var first := not Game.has_item(item)
 	Game.add_item(item, n)
 	Game.collected[_key()] = true
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	Sfx.play_at(p if p else self, "pickup", -4.0)
+	remove_from_group("map_item")
 	var def: Dictionary = Items.DEFS[item]
 	if def.kind == "weapon" and first:
 		Game.toast("Found the %s! SWAP to use it." % def.name)

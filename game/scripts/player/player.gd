@@ -5,6 +5,9 @@ extends CharacterBody3D
 
 signal hp_changed(hp: int, max_hp: int)
 signal hidden_changed(hidden: bool)
+signal damaged(amount: int)
+signal died
+signal respawned
 
 const LOOPING := ["idle", "walk", "run", "hide", "sneak"]
 
@@ -16,11 +19,16 @@ const LOOPING := ["idle", "walk", "run", "hide", "sneak"]
 @export var gravity := 22.0
 @export var turn_speed := 12.0
 @export var max_hp := 100
+@export var respawn_grace := 3.0   ## seconds of protection after getting up
 
 var hp := 100
 var hidden := false   ## crouched and sneaking: enemies see much less far
 var _air_jumps := 0
 var _action_until := 0.0   ## an attack animation owns the body until this time
+var dead := false
+var _invulnerable_until := 0.0
+var _step_t := 0.0
+var _was_on_floor := true
 
 @onready var visual: Node3D = $Visual
 @onready var cam_rig: CameraRig = $CameraRig
@@ -41,6 +49,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := cam_rig.yaw_basis() * Vector3(input.x, 0, input.y)
 	var speed := run_speed
@@ -70,7 +80,9 @@ func _physics_process(delta: float) -> void:
 	var accel := 40.0 if is_on_floor() else 12.0
 	velocity.x = move_toward(velocity.x, dir.x * speed, accel * delta)
 	velocity.z = move_toward(velocity.z, dir.z * speed, accel * delta)
+	var fall_speed := -velocity.y
 	move_and_slide()
+	_footsteps(delta, fall_speed)
 
 	# Models face +Z. In POV, face where the camera looks; otherwise face movement.
 	if cam_rig.pov:
@@ -87,6 +99,26 @@ func _physics_process(delta: float) -> void:
 
 	if global_position.y < -30:   # fell off the map
 		die()
+	if _now() < _invulnerable_until:   # blink while protected after getting up
+		visual.visible = not cam_rig.pov and fmod(_now() * 8.0, 1.0) < 0.6
+	elif not visual.visible and not cam_rig.pov:
+		visual.visible = true
+
+
+func _footsteps(delta: float, fall_speed: float) -> void:
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor and fall_speed > 5.0:   # landing
+		Sfx.play_at(self, "step", 0.0, 0.8)
+		_step_t = 0.15
+	_was_on_floor = on_floor
+	var flat := Vector2(velocity.x, velocity.z).length()
+	if not on_floor or flat < 0.5:
+		_step_t = minf(_step_t, 0.08)   # first step comes quickly when starting to move
+		return
+	_step_t -= delta
+	if _step_t <= 0.0:
+		_step_t = 0.6 if hidden else (0.29 if flat > walk_run_threshold else 0.42)
+		Sfx.play_at(self, "step", -16.0 if hidden else -7.0)
 
 
 # --- Animation ------------------------------------------------------------
@@ -161,8 +193,12 @@ func face_toward(point: Vector3) -> void:
 
 
 func take_damage(amount: int) -> void:
+	if dead or _now() < _invulnerable_until:
+		return
 	hp = max(hp - amount, 0)
 	hp_changed.emit(hp, max_hp)
+	damaged.emit(amount)
+	Sfx.play_at(self, "hurt", -3.0)
 	var t := create_tween()
 	visual.scale = Vector3.ONE * 0.85
 	t.tween_property(visual, "scale", Vector3.ONE, 0.15)
@@ -171,13 +207,37 @@ func take_damage(amount: int) -> void:
 
 
 func heal(amount: int) -> void:
+	if hp < max_hp:
+		Sfx.play_at(self, "heal", -6.0)
 	hp = min(hp + amount, max_hp)
 	hp_changed.emit(hp, max_hp)
 
 
+## Fren falls, the screen fades, and he gets up nearby (no map reload): at the last place he
+## prayed or freed a fren in this map, otherwise where he entered it.
 func die() -> void:
+	if dead:
+		return
+	dead = true
+	velocity = Vector3.ZERO
+	set_hidden(false)
+	died.emit()
 	Game.toast("Fren fell... get up.")
-	Game.respawn()
+	var t := create_tween()
+	t.tween_property(visual, "rotation:x", -PI / 2.0, 0.35).set_ease(Tween.EASE_IN)
+	t.tween_interval(1.6)
+	t.tween_callback(_get_up)
+
+
+func _get_up() -> void:
+	global_position = Game.respawn_position()
+	velocity = Vector3.ZERO
+	visual.rotation.x = 0.0
+	hp = max_hp
+	hp_changed.emit(hp, max_hp)
+	dead = false
+	_invulnerable_until = _now() + respawn_grace
+	respawned.emit()
 
 
 ## Eat a healing herb (HERB button / H).

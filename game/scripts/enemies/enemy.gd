@@ -39,6 +39,7 @@ const WEAKNESS := {
 
 var hp := 60.0
 var radius := 0.5
+var bar_height := 2.0      ## where the HUD draws this enemy's health bar (top of the model)
 var _cooldown := 0.0
 var _done := false
 var _model_node: Node3D
@@ -83,6 +84,7 @@ func _build_collision() -> void:
 	col.shape = shape
 	col.position.y = box.position.y + box.size.y * 0.5
 	add_child(col)
+	bar_height = box.end.y + 0.35
 
 
 func _physics_process(delta: float) -> void:
@@ -139,6 +141,9 @@ func _attack(player: Player, shoot: bool) -> void:
 	_cooldown = attack_cooldown
 	var length := _play_once("attack")
 	var delay := length * attack_hit_point if length > 0.0 else 0.0
+	if not shoot:   # wind-up whoosh; beasts are heavier and lower
+		get_tree().create_timer(maxf(delay - 0.12, 0.0)).timeout.connect(
+				Sfx.play_at.bind(self, "swing_punch", -2.0, 0.7 if kind == Kind.BEAST else 0.9))
 	_busy_until = _now() + length
 	if delay > 0.0:
 		await get_tree().create_timer(delay).timeout
@@ -148,6 +153,7 @@ func _attack(player: Player, shoot: bool) -> void:
 		var from := global_position + Vector3.UP * radius * 1.5
 		var to := player.global_position + Vector3.UP * 0.6
 		ModelUtil.tracer(get_tree().current_scene, from, to, Color(1, 0.2, 0.2))
+		Sfx.play_at(self, "enemy_laser", -4.0, 1.3 if flies else 1.0)
 		player.take_damage(attack_damage)
 	elif global_position.distance_to(player.global_position) <= attack_range + radius + 0.8:
 		player.take_damage(attack_damage)   # only if Fren didn't dodge away

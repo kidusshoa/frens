@@ -14,11 +14,9 @@ func _ready() -> void:
 	if marker == null:
 		marker = get_node_or_null("Spawns/Default")
 	var player := get_tree().get_first_node_in_group("player") as Node3D
-	var respawn = Game.take_position()
-	if respawn != null and player:
-		player.global_position = respawn
-		return
 	if marker and player:
 		player.global_position = marker.global_position   # camera faces the marker's direction
 		player.cam_rig.yaw = marker.global_rotation.y
+	if player:
+		Game.set_entry(player.global_position)
 	Game.toast(map_name)

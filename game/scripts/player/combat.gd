@@ -169,7 +169,10 @@ func _melee(anim_name: String, damage: float, reach: float, hit_times: Array) ->
 		player.face_toward(target.global_position)
 	var length := player.play_action(anim_name)
 	_busy_until = _now() + maxf(length, 0.3)
+	var swing := "swing_sword" if anim_name == "sword" else "swing_punch"
 	for t in hit_times:
+		# the whoosh starts just before the blow lands
+		get_tree().create_timer(maxf(t - 0.08, 0.0)).timeout.connect(Sfx.play_at.bind(player, swing, -4.0))
 		get_tree().create_timer(t).timeout.connect(_melee_hit.bind(damage, reach))
 
 
@@ -182,7 +185,8 @@ func _melee_hit(damage: float, reach: float) -> void:
 		var to: Vector3 = e.global_position - player.global_position
 		to.y = 0
 		if to.length() <= reach + e.radius and fwd.dot(to.normalized()) > 0.3:
-			e.hit(damage, "melee")
+			if e.hit(damage, "melee"):
+				_impact_sound(e)
 	var side := fwd.cross(Vector3.UP) * 0.7
 	ModelUtil.tracer(get_tree().current_scene, origin - side + fwd, origin + side + fwd, Color(1, 1, 0.8))
 
@@ -192,8 +196,10 @@ func _shoot(damage: float, max_range: float, cooldown: float, aim_angle: float, 
 	_busy_until = _now() + cooldown
 	if not Game.use_item(ammo):
 		_busy_until = _now() + 0.6
+		Sfx.play_at(player, "gun_empty", -6.0)
 		Game.toast("Out of %s." % Items.display_name(ammo).to_lower())
 		return
+	Sfx.play_at(player, "gun_rifle" if ammo == "shells" else "gun_handgun", -2.0)
 	var space := player.get_world_3d().direct_space_state
 	var from: Vector3
 	var to: Vector3
@@ -218,8 +224,13 @@ func _shoot(damage: float, max_range: float, cooldown: float, aim_angle: float, 
 	if hit:
 		to = hit.position
 		if hit.collider is Enemy:
-			hit.collider.hit(damage, "gun")
+			if hit.collider.hit(damage, "gun"):
+				_impact_sound(hit.collider)
 	ModelUtil.tracer(get_tree().current_scene, from, to, Color(1, 0.85, 0.3))
+
+
+func _impact_sound(e: Enemy) -> void:
+	Sfx.play_at(e, "hit_metal" if e.kind == Enemy.Kind.MACHINE else "hit_flesh", -4.0)
 
 
 ## Nearest enemy within range and within angle of the camera direction (or Fren's facing).

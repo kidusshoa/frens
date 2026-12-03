@@ -14,8 +14,8 @@ var coins := 0
 var inventory: Dictionary = {"dagger": 1}   # item id -> count (see Items.DEFS)
 var collected: Dictionary = {}              # pickup keys already taken, so they stay gone
 var flags: Dictionary = {}                 # one-time story beats already played
-var checkpoint: Dictionary = {}             # {"map": path, "pos": Vector3} from the last prayer
-var _pending_position = null
+var checkpoint: Dictionary = {}             # {"map", "pos"}: last prayer or freed fren
+var entry: Dictionary = {}                  # {"map", "pos"}: where Fren came into the current map
 var prompt_text := ""               # contextual hint shown by the HUD
 var _prompt_owner: Object = null
 var _pending_spawn := ""
@@ -75,24 +75,24 @@ func use_item(id: String, amount := 1) -> bool:
 
 # --- Prayer and respawn ---------------------------------------------------
 
-## Prayer points save here. When Fren falls, he gets up at the last place he prayed.
+## Prayer points (and freeing a fren) save here. When Fren falls, he gets up at the most
+## recent one in the current map, or where he entered the map.
 func set_checkpoint(pos: Vector3) -> void:
 	checkpoint = {"map": get_tree().current_scene.scene_file_path, "pos": pos}
 
 
-## Fren gets up at the last prayer point in this map, or at the map's start if he hasn't prayed here.
-func respawn() -> void:
+## Map calls this when Fren enters it (placed at a spawn marker).
+func set_entry(pos: Vector3) -> void:
+	entry = {"map": get_tree().current_scene.scene_file_path, "pos": pos}
+
+
+func respawn_position() -> Vector3:
 	var here := get_tree().current_scene.scene_file_path
 	if checkpoint.get("map", "") == here:
-		_pending_position = checkpoint.pos
-	get_tree().reload_current_scene.call_deferred()
-
-
-## Used by Map: a respawn position overrides spawn markers. Null if none.
-func take_position():
-	var p = _pending_position
-	_pending_position = null
-	return p
+		return checkpoint.pos
+	if entry.get("map", "") == here:
+		return entry.pos
+	return Vector3(0, 1, 0)
 
 
 # --- Maps -----------------------------------------------------------------
