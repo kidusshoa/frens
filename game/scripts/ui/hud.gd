@@ -14,6 +14,8 @@ var _fade := ColorRect.new()
 var _weapon := "Dagger"
 var _hidden := false
 var _toast_tween: Tween
+var _toast_queue: Array[String] = []
+var _toast_busy := false
 var _player: Player
 # Item row under the status line: weapon in hand (+ ammo), herbs, keepsake.
 var _slots := HBoxContainer.new()
@@ -130,14 +132,31 @@ func _process(_delta: float) -> void:
 	_update_slots()
 
 
+## Notices queue up instead of replacing each other, and each stays long enough to read.
 func _show_toast(text: String) -> void:
+	if text == _toast.text and _toast.modulate.a > 0.5 or _toast_queue.has(text):
+		return
+	_toast_queue.append(text)
+	if not _toast_busy:
+		_next_toast()
+
+
+func _next_toast() -> void:
+	if _toast_queue.is_empty():
+		_toast_busy = false
+		return
+	_toast_busy = true
+	var text: String = _toast_queue.pop_front()
 	_toast.text = text
 	_toast.modulate.a = 1.0
 	if _toast_tween:
 		_toast_tween.kill()
 	_toast_tween = create_tween()
-	_toast_tween.tween_interval(2.0)
-	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.6)
+	# shorter when more are waiting, but never too short to read
+	var hold := clampf(1.4 + text.length() * 0.045, 2.0, 4.5) * (0.7 if _toast_queue.size() > 1 else 1.0)
+	_toast_tween.tween_interval(hold)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.35)
+	_toast_tween.tween_callback(_next_toast)
 
 
 

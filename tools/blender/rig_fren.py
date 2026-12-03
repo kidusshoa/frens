@@ -209,6 +209,24 @@ def a_sneak(f):
     return _crouch_pose(step=18 * math.sin(f / 32 * math.tau))
 
 
+def _drive_pose(turn=0.0, f=0):
+    """Sitting in the car, hands on the wheel. turn: -1 (right) .. +1 (left)."""
+    rumble = math.sin(f / 10 * math.tau)          # the engine shakes him a little
+    p = relaxed()
+    for s in ("L", "R"):
+        leg(p, s, 82, 78)                         # thighs on the seat, shins down to the pedals
+    for s in ("L", "R"):
+        arm_swing(p, s, 50)                       # reach forward to the wheel
+        elbow(p, s, 45)
+    p.r("upper_arm.L", "Z", -18).r("upper_arm.R", "Z", 18)   # hands in, together on the wheel
+    # Turning the wheel: one hand rises as the other drops, the body leans into the turn.
+    p.r("upper_arm.L", "X", -20 * turn).r("upper_arm.R", "X", 20 * turn)
+    p.r("spine", "Z", 14 * turn).r("spine", "Y", -12 * turn).r("head", "Z", 20 * turn)
+    p.r("chest", "X", 6 + 0.8 * rumble).r("head", "X", -6)
+    p["hips_offset"] = (0, 0, 0.003 * rumble)
+    return p
+
+
 ANIMS = {
     # name: (frame count, loop, pose function)
     "idle":   (60, True, a_idle),
@@ -220,6 +238,9 @@ ANIMS = {
     "fight":  (26, False, keyed(_fight_keys())),
     "hide":   (40, True, a_hide),
     "sneak":  (32, True, a_sneak),
+    "drive":       (40, True, lambda f: _drive_pose(0.0, f)),
+    "drive_left":  (40, True, lambda f: _drive_pose(1.0, f)),
+    "drive_right": (40, True, lambda f: _drive_pose(-1.0, f)),
 }
 
 

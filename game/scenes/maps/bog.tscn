@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/cage.gd" id="cage"]
 [ext_resource type="Script" path="res://scripts/world/npc.gd" id="npc"]
-[ext_resource type="PackedScene" path="res://assets/models/fren_with_glass_animated.glb" id="m_specs"]
 [ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://assets/models/rustic_wooden_hut.glb" id="m_rustic_wooden_hut"]
@@ -305,12 +304,6 @@ visible = false
 transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -8, 0, -36)
 script = ExtResource("prop")
 model = ExtResource("m_military_cargo")
-
-[node name="Specs" type="Node3D" parent="Frens"]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -3.5, 0, -3)
-script = ExtResource("npc")
-model = ExtResource("m_specs")
-near_anim = "talk"
 
 [node name="Sentinel1" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -26)

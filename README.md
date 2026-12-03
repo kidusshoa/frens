@@ -73,9 +73,39 @@ In the game, `enemy.gd` plays these automatically. The blow lands at **Attack Hi
 Every map has one **Atmosphere** node (`scripts/world/atmosphere.gd`). It builds the storm sky, the moonlight, fog, glow and lightning.
 Tune each region in the Inspector: horizon colors, cloud cover, fog, the distant **skyline** / **treeline**, and where the **Spire** stands on the horizon.
 
-## Lowtown (the first map)
-Generated from `tools/maps/lowtown.py`, so edit positions there, then run `python3 tools/maps/lowtown.py`. Don't hand-edit the .tscn.
+## Lowtown (the first map) and the Rust Flats
+Lowtown is 320 x 320 m: Pod Row and the Pod Stacks (south), Main Street and the Plaza, the Market Quarter (west),
+the Rail Yard and Depot with Fren's car (east), and the Floodgate road north to the Bog. The east highway leads to
+**the Rust Flats** (480 x 480 m), but only by car.
+Both maps are generated, so edit positions in `tools/maps/lowtown.py` or `tools/maps/rust_flats.py` and re-run that script
+(`python3 tools/maps/lowtown.py`). Don't hand-edit the .tscn files.
 To rebuild the city models: `/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/make_city.py` (add `-- --only city_block_a` to rebuild one piece).
+
+## Speech
+- **Conversations** (story): `Game.talk([["Pip", "..."], ["Fren", "..."]])`, then `await Game.dialogue_finished`.
+  A box at the bottom shows the speaker's name and types the text out. The game pauses; a tap (or E / F / Enter / Space)
+  shows the rest of the line, the next tap goes on. Box: `scripts/ui/dialogue_box.gd`; speaker colors are set there.
+- **Speech bubbles** over heads, for lines said in passing: `Bark.say(node, "text", height, "enemy" | "fren" | "npc")`.
+  Enemies call out when they spot Fren, lose him, or give up. Freed frens thank him.
+- Where the lines live: a cage's **Freed Lines** (what that fren says when freed; Pip's sends Fren east), an Npc's **Lines**
+  (TALK with the USE button), `story_beat.gd` (a conversation the first time Fren enters a map), and `intro.gd` (the prologue).
+- Short notices (pickups, hints) are queued, so each stays up long enough to read.
+
+## Enemies
+One script (`scripts/enemies/enemy.gd`) runs a small state machine:
+**patrol** around home → **alert** "!" when Fren is seen → **chase** → **search** "?" where he was last seen → **return** home.
+- They only see Fren in front of them (**Fov Deg**), within **Sight Range** (much less when he hides), and never through walls.
+- Gunshots (and the car horn) are heard: calm enemies nearby walk over to look.
+- They path around buildings on a navigation mesh that each map bakes from its colliders when it loads (`map.gd`).
+- They speed up and turn smoothly, and the walk and run animations play at the speed they actually move.
+- **Patrol Radius** (0 = stands guard) and **Leash** (how far from home they will chase) are set per enemy in the Inspector.
+
+## Driving
+`scripts/world/vehicle.gd` (`scenes/vehicles/fren_car.tscn`). Walk up to the car and press **USE** (the gold button, or F) to DRIVE.
+Fren hops into the seat and sits at the wheel. His `drive`, `drive_left` and `drive_right` animations (in `rig_fren.py`)
+follow the steering, and he leans with the car. The seat is the car's **Seat Offset**. The stick drives (gas, brake/reverse, steer). JUMP is the handbrake for tight turns, HIT is the horn, and USE (when slow) is GET OUT.
+Machines and beasts get hurt when the car hits them. The Ascended are people, so the car just stops.
+A map exit with **Needs Vehicle** only lets the car through. Drive through any exit and the car comes along to the next map.
 
 ## Items
 Defined in `scripts/items/items.gd`; Fren's counts live in `Game.inventory`.
@@ -99,14 +129,14 @@ To place one in a map, add a `Node3D` with `scripts/world/pickup.gd`, then pick 
 ## Sound
 Sound effects are synthesized by `python3 tools/audio/make_sfx.py` into `game/assets/audio/sfx/`:
 footsteps (4 variants), handgun, rifle, empty click, sword swing, punch swing, hits on flesh and metal,
-robot lasers, hurt, heal and pickup. Play one with `Sfx.play_at(node, "gun_handgun")` (`scripts/audio/sfx.gd`).
+robot lasers, hurt, heal, pickup, the car engine (a seamless loop) and the horn. Play one with `Sfx.play_at(node, "gun_handgun")` (`scripts/audio/sfx.gd`).
 To change a sound, edit its recipe and re-run. To use recorded sounds instead, drop a `.wav` with the same name in that folder.
 
 ## Map screen
 `scripts/ui/world_map.gd` (in `player.tscn`) shows a minimap in the corner and a full map on MAP.
 The picture is a top-down snapshot of the level taken when the map loads, so new props show up automatically.
 Each map's root sets **Map Size** (the square region in meters). Markers come from node groups:
-`map_fren` (cages), `map_prayer`, `map_item` (pickups not yet taken) and `map_exit`.
+`map_fren` (cages), `map_prayer`, `map_item` (pickups not yet taken), `map_exit` and `vehicle` (parked cars).
 
 Prayer points (`scripts/world/prayer_point.gd`) heal fully. If Fren falls, he gets up at the last one he used in that map.
 
@@ -122,6 +152,8 @@ Prayer points (`scripts/world/prayer_point.gd`) heal fully. If Fren falls, he ge
 | Fists → blade → gun | SWAP | Q |
 | Third-person ↔ POV | VIEW | V |
 | Emote (frees caged frens) | EMOTE | E |
+| Talk / drive / get out | USE (gold, appears when needed) | F |
+| Next line of a conversation | tap anywhere | E / F / Enter / Space |
 | Sprint | RUN | Shift |
 | Hide / sneak (enemies see less far) | HIDE | C |
 

@@ -100,10 +100,10 @@ def echo(sig, delay, gain, count=3):
     return out
 
 
-def write(name, sig, peak=0.85):
+def write(name, sig, peak=0.85, fade_out=True):
     m = max(abs(x) for x in sig) or 1.0
-    fade = int(0.004 * RATE)   # no clicks at the end
-    sig = [x * peak / m * (min(1.0, (len(sig) - i) / fade)) for i, x in enumerate(sig)]
+    fade = int(0.004 * RATE)   # no clicks at the end (loops skip this: they must join seamlessly)
+    sig = [x * peak / m * (min(1.0, (len(sig) - i) / fade) if fade_out else 1.0) for i, x in enumerate(sig)]
     os.makedirs(OUT, exist_ok=True)
     with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
         w.setnchannels(1)
@@ -195,6 +195,27 @@ def pickup():
     write("pickup", env(mix((sine(0.25, lambda t: 880 + 900 * t), 0.6), (sine(0.25, 1760), 0.15)), 0.003, 0.06), peak=0.4)
 
 
+def engine():
+    # A seamless 1 s loop (the game loops it and raises the pitch with speed). Only whole-number
+    # frequencies, so every part completes its cycles exactly at the loop point: no click.
+    n = RATE
+    sig = []
+    for i in range(n):
+        t = i / RATE
+        firing = 0.5 + 0.5 * math.sin(2 * math.pi * 24 * t)   # cylinders thumping
+        x = (math.sin(2 * math.pi * 48 * t) * 0.8 + math.sin(2 * math.pi * 96 * t + 0.6) * 0.45
+             + math.sin(2 * math.pi * 144 * t + 1.1) * 0.25 + math.sin(2 * math.pi * 216 * t) * 0.12)
+        sig.append(x * (0.55 + 0.45 * firing ** 3))
+    write("engine", lowpass(sig, 900), peak=0.6, fade_out=False)
+
+
+def horn():
+    # Two slightly sour tones, a little square: a beat-up car horn.
+    sq = lambda f: [max(-0.6, min(0.6, math.sin(2 * math.pi * f * i / RATE) * 1.6)) for i in range(int(0.5 * RATE))]
+    tone = mix((sq(392), 0.6), (sq(494), 0.5))
+    write("horn", env(lowpass(tone, 2500), 0.01, 0.25, hold=0.25), peak=0.6)
+
+
 if __name__ == "__main__":
     footsteps()
     handgun()
@@ -207,3 +228,5 @@ if __name__ == "__main__":
     hurt()
     heal()
     pickup()
+    engine()
+    horn()

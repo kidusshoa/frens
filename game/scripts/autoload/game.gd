@@ -5,6 +5,9 @@ signal frens_changed(count: int)
 signal armor_changed
 signal toast_requested(text: String)
 signal inventory_changed
+signal dialogue_requested(lines: Array)
+signal dialogue_finished
+signal noise_made(pos: Vector3, loudness: float)   ## gunshots, horns: enemies in earshot come to look
 
 const ARMOR := ["shoes", "belt", "breastplate", "shield", "helmet", "sword"]
 
@@ -18,6 +21,11 @@ var checkpoint: Dictionary = {}             # {"map", "pos"}: last prayer or fre
 var entry: Dictionary = {}                  # {"map", "pos"}: where Fren came into the current map
 var prompt_text := ""               # contextual hint shown by the HUD
 var _prompt_owner: Object = null
+var use_label := ""                 # contextual USE button text (TALK, DRIVE...), "" = hidden
+var _use_owner: Object = null
+var dialogue_open := false
+var skip_dialogue := false          # autotest: print lines instead of showing them
+var arrive_driving := false         # the next map starts with Fren in his car
 var _pending_spawn := ""
 
 
@@ -109,6 +117,38 @@ func take_spawn() -> String:
 	return s
 
 
+# --- Noise ----------------------------------------------------------------
+
+## Something loud happened at `pos`; enemies within `loudness` meters investigate.
+func make_noise(pos: Vector3, loudness: float) -> void:
+	noise_made.emit(pos, loudness)
+
+
+# --- Speech ---------------------------------------------------------------
+
+## A story conversation: lines are [speaker, text] pairs. The game pauses and each line waits
+## for a tap. `await Game.dialogue_finished` to continue after it.
+func talk(lines: Array) -> void:
+	if skip_dialogue:
+		for l in lines:
+			print("[dialogue] %s: %s" % [l[0], l[1]])
+		dialogue_finished.emit.call_deferred()
+		return
+	dialogue_requested.emit(lines)
+
+
+## The contextual USE button (TALK, DRIVE, GET OUT). Same owner rules as prompts.
+func set_use(owner: Object, label: String) -> void:
+	_use_owner = owner
+	use_label = label
+
+
+func clear_use(owner: Object) -> void:
+	if _use_owner == owner:
+		_use_owner = null
+		use_label = ""
+
+
 # --- UI messages ----------------------------------------------------------
 
 func toast(text: String) -> void:
@@ -137,13 +177,15 @@ func _setup_input() -> void:
 	_bind("move_right", [KEY_D, KEY_RIGHT], 0.1)
 	_bind("sprint", [KEY_SHIFT])
 	_bind("jump", [KEY_SPACE])
-	_bind("attack", [KEY_J, KEY_ENTER])
+	_bind("attack", [KEY_J])
 	_bind("swap_weapon", [KEY_Q])
 	_bind("toggle_view", [KEY_V])
 	_bind("emote", [KEY_E])
 	_bind("hide", [KEY_C])
 	_bind("heal", [KEY_H])
 	_bind("map", [KEY_M, KEY_TAB])
+	_bind("use", [KEY_F])
+	_bind("advance", [KEY_ENTER, KEY_SPACE, KEY_E, KEY_F])   # next line of dialogue
 
 
 func _bind(action: String, keys: Array, deadzone := 0.5) -> void:

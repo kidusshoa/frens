@@ -17,6 +17,8 @@ var buttons := [
 	{"action": "heal", "label": "HERB", "anchor": "br", "pos": Vector2(-350, -265), "r": 34.0},
 	{"action": "toggle_view", "label": "VIEW", "anchor": "tr", "pos": Vector2(-60, 60), "r": 34.0},
 	{"action": "map", "label": "MAP", "anchor": "tr", "pos": Vector2(-140, 60), "r": 34.0},
+	# Contextual: only shown when there's something to use (label from Game.use_label).
+	{"action": "use", "label": "", "anchor": "br", "pos": Vector2(-475, -150), "r": 46.0},
 ]
 
 var _stick_finger := -1
@@ -53,7 +55,7 @@ func _on_down(i: int, pos: Vector2) -> void:
 			Input.action_press("map")
 		return
 	for b in buttons:
-		if pos.distance_to(_center(b)) <= b.r:
+		if _shown(b) and pos.distance_to(_center(b)) <= b.r:
 			_button_fingers[i] = b.action
 			Input.action_press(b.action)
 			queue_redraw()
@@ -104,8 +106,27 @@ func _axis(neg: String, pos: String, value: float) -> void:
 
 
 func _center(b: Dictionary) -> Vector2:
-	var corner := Vector2(size.x, size.y) if b.anchor == "br" else Vector2(size.x, 0)
-	return corner + b.pos
+	var corner := {"br": Vector2(size.x, size.y), "tr": Vector2(size.x, 0), "bc": Vector2(size.x * 0.5, size.y)}
+	return corner[b.anchor] + b.pos
+
+
+func _shown(b: Dictionary) -> bool:
+	return b.action != "use" or Game.use_label != ""
+
+
+var _last_use_label := ""
+var _driving := false
+const DRIVING_LABELS := {"jump": "BRAKE", "attack": "HORN"}
+
+
+func _process(_delta: float) -> void:
+	visible = not Game.dialogue_open   # the conversation box takes the taps
+	var p := get_tree().get_first_node_in_group("player") as Player
+	var driving := p != null and p.driving
+	if Game.use_label != _last_use_label or driving != _driving:
+		_last_use_label = Game.use_label
+		_driving = driving
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -118,11 +139,16 @@ func _draw() -> void:
 	draw_circle(base + (knob - base).limit_length(STICK_RADIUS), 32, Color(1, 1, 1, 0.4))
 	# buttons
 	for b in buttons:
+		if not _shown(b):
+			continue
 		var held: bool = _button_fingers.values().has(b.action)
 		var c := _center(b)
-		draw_circle(c, b.r, Color(0.2, 0.75, 0.3, 0.55 if held else 0.3))
+		var use: bool = b.action == "use"
+		var fill := Color(0.95, 0.75, 0.25, 0.75 if held else 0.55) if use else Color(0.2, 0.75, 0.3, 0.55 if held else 0.3)
+		draw_circle(c, b.r, fill)
 		draw_arc(c, b.r, 0, TAU, 40, Color(1, 1, 1, 0.6), 2.0)
-		var fs := 16
-		var w := font.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(font, c + Vector2(-w / 2.0, fs * 0.35), b.label,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+		var label: String = Game.use_label if use else DRIVING_LABELS.get(b.action, b.label) if _driving else b.label
+		var fs := 18 if use else 16
+		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(font, c + Vector2(-w / 2.0, fs * 0.35), label,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.BLACK if use else Color.WHITE)

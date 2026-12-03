@@ -71,14 +71,14 @@ When the Ascendancy drained the swamp, the frens were "relocated" into **Comfy P
 - He falls asleep. Time-lapse: the pods around him empty one by one, trucks come and go. Fren sleeps through all of it.
 - Silence. The Feed goes quiet. In the dark, a voice that isn't the Feed: **"Fren. Get up."**
 - He crawls out of his pod. On the floor: **Grandma's cross**, which he hid from the Feed years ago. He puts it on.
-- **Tutorial in the streets** (Lowtown, small map, about 200 m):
+- **Tutorial in the streets** (Lowtown, about 320 m):
   - Move, jump, hide from a **Watcher** drone patrolling Main Street.
   - Find the **rusty handgun** in a wrecked police van (Sentinels are machines: shoot them).
   - Pray at a **roadside cross** in a walled courtyard (heals and saves).
-  - First emote, at the **prison truck** in the plaza: the classic smug face makes a caged fren laugh, breaking the Feed's trance. First fren freed. Two more are hidden in the city.
+  - First emote, at the **prison truck** in the plaza: the classic smug face makes a caged fren laugh, breaking the Feed's trance. **Pip** is freed, and tells Fren the others were trucked east to a camp in **the Rust Flats**. There's an old car in the depot. Three more frens are hidden in the city: **Moss** in an alley, **Drizzle** at the relay tower, and **Ash**, hung in a cage over the Market Quarter as a warning.
   - Optional: the **hunting rifle** in a crashed helicopter by the Feed relay tower.
   - The **Ascendancy checkpoint** on the north road is held by an **Ascended Enforcer**: the first lesson that people are not killed. Break the augment and he kneels.
-- Fren walks out north on the old road, toward the drained Bog, where Brother Maige is waiting.
+- Two ways out: north on the old road toward the drained Bog, where Brother Maige is waiting, or east by car down the highway to the Rust Flats.
 
 ### ACT I: "The Drained Swamp"
 *Region: THE BOG (hub). Models: swamp pond, lily_pad, frog-nest, mushroom, wooden bridges, boat, rustic hut, old wooden fence, wood, forest swamp patch*
@@ -103,7 +103,9 @@ When the Ascendancy drained the swamp, the frens were "relocated" into **Comfy P
 #### Region B: THE RUST FLATS — *Shield of Faith*
 *Models: abandoned apartment (×2), highway and asphalt, street_light, car-van, abandoned helicopter, abandoned aircraft, military_cargo, antena-tower, fren_car, wooden crate and barrels, old wooden crate*
 - The ruins of the old world's cities, now Feed-relay territory. The **antenna towers** broadcast The Feed, so taking them down reveals the map (this is the classic open-world tower mechanic, with a story reason).
-- **Freeing Specs:** Fren rescues a fren with glasses from a lab container. Specs is a skeptic: "Statistically, we're dead." He joins the hub as the engineer and rebuilds an old **fren car** (unlocks driving).
+- **Arrival:** Fren drives in from Lowtown in the old **fren car** from the depot. A radio crackles about "convoy nine" arriving at **Camp Mercy**.
+- **Camp Mercy**, at the east end of the highway: the trucked frens (Bean, Toad, Puddle) in cages behind barricades, guarded by Sentinels, Watchers and an **Ascended Warden**. Wren is caged at the crash site, where the Swarm nests.
+- **Freeing Specs:** Fren rescues a fren with glasses from the camp's lab cage. Specs fixed the Feed's relays until he asked one question too many. He explains that every relay tower sings to the Spire. Specs is a skeptic: "Statistically, we're dead." He joins the hub as the engineer (and keeps the car running).
 - **The Swarm** and the **Hivelord**: a fly-drone hive mind that blacks out the sky. Its "flaming arrows" are laser volleys.
 - **The Shield of Faith** is found in the wreck of a plane (`abandoned aircraft`) where a pilot fren left his last journal: *"I can't see the ground. I'm flying on instruments now. I trust them."*
 - **Boss: The Hivelord.** The Shield blocks and reflects its lasers ("taking up the shield of faith, with which you can quench all the flaming arrows of the evil one").

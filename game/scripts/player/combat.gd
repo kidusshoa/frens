@@ -58,6 +58,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if player.driving or player.dead:
+		return
 	if Input.is_action_just_pressed("swap_weapon"):
 		var w := weapon as int
 		for _i in Weapon.size():
@@ -200,6 +202,7 @@ func _shoot(damage: float, max_range: float, cooldown: float, aim_angle: float, 
 		Game.toast("Out of %s." % Items.display_name(ammo).to_lower())
 		return
 	Sfx.play_at(player, "gun_rifle" if ammo == "shells" else "gun_handgun", -2.0)
+	Game.make_noise(player.global_position, 55.0 if ammo == "shells" else 35.0)
 	var space := player.get_world_3d().direct_space_state
 	var from: Vector3
 	var to: Vector3

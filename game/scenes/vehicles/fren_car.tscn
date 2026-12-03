@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/vehicle.gd" id="1_car"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_car.glb" id="2_model"]
+
+[node name="FrenCar" type="CharacterBody3D"]
+script = ExtResource("1_car")
+model = ExtResource("2_model")

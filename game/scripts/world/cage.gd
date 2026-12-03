@@ -5,6 +5,13 @@ extends Node3D
 @export var fren_id := "bog_fren_1"
 @export var display_name := "a fren"
 @export var free_radius := 4.0
+## What the fren says when freed: [speaker, text] pairs played as a conversation (the story),
+## or empty for a short thank-you over their head.
+@export var freed_lines: Array = []
+@export var story_flag := ""   ## set in Game.flags after the conversation (e.g. "heard_rust_flats")
+
+const THANKS := ["Feels... good, man. For real this time.", "I can think again. Thank you, fren.",
+		"The Feed is so loud. And now it's so quiet.", "You came back for us?"]
 
 var _open := false
 
@@ -49,3 +56,13 @@ func _open_cage(announce: bool) -> void:
 		var p := get_tree().get_first_node_in_group("player") as Node3D
 		if p:
 			Game.set_checkpoint(p.global_position)   # if Fren falls later, he gets up here
+		if fren:
+			Bark.say(fren, THANKS.pick_random(), 1.7, "fren")
+		if not freed_lines.is_empty():
+			await get_tree().create_timer(1.2).timeout   # let the hop land first
+			Game.talk(freed_lines)
+			await Game.dialogue_finished
+			if story_flag != "":
+				Game.flags[story_flag] = true
+	if fren is Npc and not freed_lines.is_empty():
+		fren.lines = freed_lines   # talk to them again to hear it again

@@ -9,7 +9,7 @@ signal damaged(amount: int)
 signal died
 signal respawned
 
-const LOOPING := ["idle", "walk", "run", "hide", "sneak"]
+const LOOPING := ["idle", "walk", "run", "hide", "sneak", "drive", "drive_left", "drive_right"]
 
 @export var run_speed := 5.0
 @export var sprint_multiplier := 1.35
@@ -29,6 +29,9 @@ var dead := false
 var _invulnerable_until := 0.0
 var _step_t := 0.0
 var _was_on_floor := true
+var driving := false          ## sitting in a car: the car moves, Fren rides along hidden
+var vehicle: Node3D = null
+var _layers := Vector2i.ZERO
 
 @onready var visual: Node3D = $Visual
 @onready var cam_rig: CameraRig = $CameraRig
@@ -49,6 +52,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if driving:
+		global_position = vehicle.global_position + Vector3.UP * 0.4
+		velocity = Vector3.ZERO
+		return
 	if dead:
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -218,6 +225,8 @@ func heal(amount: int) -> void:
 func die() -> void:
 	if dead:
 		return
+	if driving:
+		vehicle.get_out()
 	dead = true
 	velocity = Vector3.ZERO
 	set_hidden(false)
@@ -238,6 +247,46 @@ func _get_up() -> void:
 	dead = false
 	_invulnerable_until = _now() + respawn_grace
 	respawned.emit()
+
+
+# --- Driving --------------------------------------------------------------
+
+## Called by Vehicle. Fren climbs into the seat (the car places his body there every frame and
+## picks the steering animation); the camera pulls back and follows the car.
+func enter_vehicle(v: Node3D) -> void:
+	driving = true
+	vehicle = v
+	set_hidden(false)
+	cam_rig.set_pov(false)
+	visual.visible = true
+	_layers = Vector2i(collision_layer, collision_mask)
+	collision_layer = 0
+	collision_mask = 0
+	cam_rig.target = v
+	cam_rig.arm.spring_length = 7.0
+	cam_rig.follow_height = 1.9           # look down over the cargo, so Fren is seen at the wheel
+	cam_rig.pitch = minf(cam_rig.pitch, -0.45)
+	cam_rig.arm.add_excluded_object(v.get_rid())
+	if anim:
+		anim.speed_scale = 1.0
+		anim.play("drive", 0.2)
+
+
+func exit_vehicle(at: Vector3) -> void:
+	driving = false
+	var yaw: float = vehicle.rotation.y
+	visual.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3.ZERO)   # back on his own feet
+	cam_rig.arm.remove_excluded_object(vehicle.get_rid())
+	vehicle = null
+	global_position = at
+	velocity = Vector3.ZERO
+	collision_layer = _layers.x
+	collision_mask = _layers.y
+	visual.visible = true
+	cam_rig.target = self
+	cam_rig.arm.spring_length = cam_rig.distance
+	cam_rig.follow_height = 1.5
+	_replay("jump")   # hop down
 
 
 ## Eat a healing herb (HERB button / H).

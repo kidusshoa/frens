@@ -36,12 +36,19 @@
 [ext_resource type="PackedScene" path="res://assets/models/street_light.glb" id="m_street_light"]
 [ext_resource type="PackedScene" path="res://assets/models/broken_wall.glb" id="m_broken_wall"]
 [ext_resource type="PackedScene" path="res://assets/models/antique_cross.glb" id="m_antique_cross"]
+[ext_resource type="PackedScene" path="res://assets/models/forest_swamp_patch.glb" id="m_forest_swamp_patch"]
+[ext_resource type="PackedScene" path="res://assets/models/rustic_wooden_hut.glb" id="m_rustic_wooden_hut"]
+[ext_resource type="PackedScene" path="res://assets/models/old_wooden_crate.glb" id="m_old_wooden_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/old_wooden_fence.glb" id="m_old_wooden_fence"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_signpost.glb" id="m_wooden_signpost"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/fren_car.tscn" id="car"]
 [ext_resource type="PackedScene" path="res://assets/models/rusty_handgun.glb" id="m_rusty_handgun"]
 [ext_resource type="PackedScene" path="res://assets/models/sniper_rifle.glb" id="m_sniper_rifle"]
 [ext_resource type="PackedScene" path="res://assets/models/frog_nest.glb" id="m_frog_nest"]
 [ext_resource type="PackedScene" path="res://assets/models/fren_pod_animated.glb" id="m_fren_pod_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/fren_beanie_animated.glb" id="m_fren_beanie_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/fren_rain_animated.glb" id="m_fren_rain_animated"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_scarf_animated.glb" id="m_fren_scarf_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/robot_2_animated.glb" id="m_robot_2_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="m_drone"]
 [ext_resource type="PackedScene" path="res://assets/models/forest_monster_animated.glb" id="m_forest_monster_animated"]
@@ -66,21 +73,24 @@ uv1_triplanar = true
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 material = SubResource("ground_mat")
-size = Vector2(50, 50)
+size = Vector2(64, 64)
 
 [sub_resource type="BoxShape3D" id="ground_shape"]
-size = Vector3(200, 1, 200)
+size = Vector3(320, 1, 320)
 
 [sub_resource type="BoxShape3D" id="wall_shape"]
-size = Vector3(200, 20, 2)
+size = Vector3(320, 20, 2)
 
 [sub_resource type="BoxShape3D" id="exit_shape"]
 size = Vector3(24, 8, 4)
 
+[sub_resource type="BoxShape3D" id="highway_exit_shape"]
+size = Vector3(4, 8, 30)
+
 [node name="Lowtown" type="Node3D"]
 script = ExtResource("root_script")
 map_name = "Lowtown"
-map_size = 200
+map_size = 320
 
 [node name="Atmosphere" type="Node3D" parent="."]
 script = ExtResource("atmosphere")
@@ -100,67 +110,103 @@ script = ExtResource("intro")
 
 [node name="Chunk" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -128)
 
 [node name="Chunk2" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, -64)
 
 [node name="Chunk3" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 0)
 
 [node name="Chunk4" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 64)
 
 [node name="Chunk5" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 128)
 
 [node name="Chunk6" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -128)
 
 [node name="Chunk7" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
 
 [node name="Chunk8" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 0)
 
 [node name="Chunk9" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 64)
 
 [node name="Chunk10" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 128)
 
 [node name="Chunk11" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -128)
 
 [node name="Chunk12" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -64)
 
 [node name="Chunk13" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, -75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Chunk14" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 64)
 
 [node name="Chunk15" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 128)
 
 [node name="Chunk16" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -128)
+
+[node name="Chunk17" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, -64)
+
+[node name="Chunk18" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 0)
+
+[node name="Chunk19" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 64)
+
+[node name="Chunk20" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 128)
+
+[node name="Chunk21" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -128)
+
+[node name="Chunk22" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -64)
+
+[node name="Chunk23" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 0)
+
+[node name="Chunk24" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 64)
+
+[node name="Chunk25" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 128)
 
 [node name="Shape" type="CollisionShape3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -169,19 +215,19 @@ shape = SubResource("ground_shape")
 [node name="Bounds" type="StaticBody3D" parent="."]
 
 [node name="Wall" type="CollisionShape3D" parent="Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -160)
 shape = SubResource("wall_shape")
 
 [node name="Wall2" type="CollisionShape3D" parent="Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 160)
 shape = SubResource("wall_shape")
 
 [node name="Wall3" type="CollisionShape3D" parent="Bounds"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -100, 10, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -160, 10, 0)
 shape = SubResource("wall_shape")
 
 [node name="Wall4" type="CollisionShape3D" parent="Bounds"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 100, 10, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 160, 10, 0)
 shape = SubResource("wall_shape")
 
 [node name="Spawns" type="Node3D" parent="."]
@@ -200,13 +246,18 @@ shape = SubResource("wall_shape")
 
 [node name="Enemies" type="Node3D" parent="."]
 
+[node name="Vehicles" type="Node3D" parent="."]
+
 [node name="Exits" type="Node3D" parent="."]
 
 [node name="Default" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.1, 80.5)
 
 [node name="FromBog" type="Marker3D" parent="Spawns"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0.1, -88)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0.1, -148)
+
+[node name="FromRustFlats" type="Marker3D" parent="Spawns"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 146, 0.1, -30)
 
 [node name="RoadTile" type="Node3D" parent="Streets"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
@@ -251,48 +302,126 @@ model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile8" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40, 0, -30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -110)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile9" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -130)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile10" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile11" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -30)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -140, 0, -30)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile12" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, -30)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -120, 0, -30)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile13" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 70)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -100, 0, -30)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile14" type="Node3D" parent="Streets"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 70)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -80, 0, -30)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
 collision = false
 
 [node name="RoadTile15" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -60, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile16" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile17" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile18" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile19" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile20" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile21" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 60, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile22" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 80, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile23" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 100, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile24" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 120, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile25" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 140, 0, -30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile26" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 70)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile27" type="Node3D" parent="Streets"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 70)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile28" type="Node3D" parent="Streets"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, 70)
 script = ExtResource("prop")
 model = ExtResource("m_road_tile")
@@ -344,6 +473,30 @@ collision = false
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 5.5, 0, -10)
 script = ExtResource("prop")
 model = ExtResource("m_sidewalk_tile")
+collision = false
+
+[node name="RoadTile29" type="Node3D" parent="Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, -10)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile30" type="Node3D" parent="Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 10)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile31" type="Node3D" parent="Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 30)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
+collision = false
+
+[node name="RoadTile32" type="Node3D" parent="Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, -50)
+script = ExtResource("prop")
+model = ExtResource("m_road_tile")
 collision = false
 
 [node name="ComfyPodBlock" type="Node3D" parent="Buildings"]
@@ -453,57 +606,63 @@ script = ExtResource("prop")
 model = ExtResource("m_antena_tower")
 
 [node name="Backdrop" type="Node3D" parent="Buildings"]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 55, 0, -125)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 75, 0, -185)
 script = ExtResource("prop")
 model = ExtResource("m_sky_craper")
 collision = false
 
 [node name="Backdrop2" type="Node3D" parent="Buildings"]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -40, 0, -128)
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -60, 0, -188)
 script = ExtResource("prop")
 model = ExtResource("m_abandoned_apartment")
 collision = false
 
 [node name="Backdrop3" type="Node3D" parent="Buildings"]
-transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, -125, 0, -20)
+transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, -185, 0, -20)
 script = ExtResource("prop")
 model = ExtResource("m_abandoned_apartment_2")
 collision = false
 
 [node name="Backdrop4" type="Node3D" parent="Buildings"]
-transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 125, 0, 30)
+transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 185, 0, 60)
 script = ExtResource("prop")
 model = ExtResource("m_abandoned_apartment")
 collision = false
 
 [node name="Backdrop5" type="Node3D" parent="Buildings"]
-transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -120, 0, 70)
+transform = Transform3D(0, 0, 2, 0, 2, 0, -2, 0, 0, -180, 0, 90)
 script = ExtResource("prop")
 model = ExtResource("m_city_block_b")
 collision = false
 
 [node name="Backdrop6" type="Node3D" parent="Buildings"]
-transform = Transform3D(0, 0, -1.6, 0, 1.6, 0, 1.6, 0, 0, 120, 0, -70)
+transform = Transform3D(0, 0, -1.6, 0, 1.6, 0, 1.6, 0, 0, 185, 0, -100)
 script = ExtResource("prop")
 model = ExtResource("m_city_block_a")
 collision = false
 
 [node name="Backdrop7" type="Node3D" parent="Buildings"]
-transform = Transform3D(-1.8, 0, 0, 0, 1.8, 0, -0, 0, -1.8, -40, 0, 118)
+transform = Transform3D(-1.8, 0, 0, 0, 1.8, 0, -0, 0, -1.8, -60, 0, 180)
 script = ExtResource("prop")
 model = ExtResource("m_city_block_d")
 collision = false
 
 [node name="Backdrop8" type="Node3D" parent="Buildings"]
-transform = Transform3D(-2, 0, 0, 0, 2, 0, -0, 0, -2, 45, 0, 120)
+transform = Transform3D(-2, 0, 0, 0, 2, 0, -0, 0, -2, 65, 0, 182)
 script = ExtResource("prop")
 model = ExtResource("m_city_block_b")
 collision = false
 
 [node name="Backdrop9" type="Node3D" parent="Buildings"]
-transform = Transform3D(0.5196, 0, 0.3, 0, 0.6, 0, -0.3, 0, 0.5196, -110, 0, -110)
+transform = Transform3D(0.5196, 0, 0.3, 0, 0.6, 0, -0.3, 0, 0.5196, -170, 0, -170)
 script = ExtResource("prop")
 model = ExtResource("m_sky_craper")
+collision = false
+
+[node name="Backdrop10" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, -2, 0, 2, 0, 2, 0, 0, 180, 0, 150)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_c")
 collision = false
 
 [node name="RubblePile" type="Node3D" parent="Props"]
@@ -652,13 +811,13 @@ script = ExtResource("prop")
 model = ExtResource("m_dead_tree")
 
 [node name="FeedScreen" type="Node3D" parent="Props"]
-transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -11, 0, 63)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -96, 0, 48)
 script = ExtResource("prop")
 model = ExtResource("m_feed_screen")
 
 [node name="Slogan" type="Label3D" parent="Props/FeedScreen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
-text = "YOU'LL OWN NOTHING.\nYOU'LL FEEL NOTHING.\nFEELS GOOD, MAN."
+text = "BUY NOTHING.\nNEED NOTHING.\nTHE SPIRE PROVIDES."
 font_size = 96
 pixel_size = 0.0045
 modulate = Color(0.75, 1, 0.95, 1)
@@ -672,13 +831,13 @@ light_energy = 1.2
 omni_range = 12.0
 
 [node name="FeedScreen2" type="Node3D" parent="Props"]
-transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 9.5, 0, 22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, -26)
 script = ExtResource("prop")
 model = ExtResource("m_feed_screen")
 
 [node name="Slogan" type="Label3D" parent="Props/FeedScreen2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
-text = "STAY COMFY.\nSTAY CONNECTED.\nSTAY IN YOUR POD."
+text = "TRANSIT SUSPENDED.\nYOU ARE ALREADY WHERE\nYOU NEED TO BE."
 font_size = 96
 pixel_size = 0.0045
 modulate = Color(0.75, 1, 0.95, 1)
@@ -692,13 +851,13 @@ light_energy = 1.2
 omni_range = 12.0
 
 [node name="FeedScreen3" type="Node3D" parent="Props"]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -15, 0, -42)
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -11, 0, 63)
 script = ExtResource("prop")
 model = ExtResource("m_feed_screen")
 
 [node name="Slogan" type="Label3D" parent="Props/FeedScreen3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
-text = "PRAYER IS A SYMPTOM.\nREPORT IT."
+text = "YOU'LL OWN NOTHING.\nYOU'LL FEEL NOTHING.\nFEELS GOOD, MAN."
 font_size = 96
 pixel_size = 0.0045
 modulate = Color(0.75, 1, 0.95, 1)
@@ -712,13 +871,13 @@ light_energy = 1.2
 omni_range = 12.0
 
 [node name="FeedScreen4" type="Node3D" parent="Props"]
-transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 15, 0, -58)
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 9.5, 0, 22)
 script = ExtResource("prop")
 model = ExtResource("m_feed_screen")
 
 [node name="Slogan" type="Label3D" parent="Props/FeedScreen4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
-text = "THE SPIRE\nLOVES YOU."
+text = "STAY COMFY.\nSTAY CONNECTED.\nSTAY IN YOUR POD."
 font_size = 96
 pixel_size = 0.0045
 modulate = Color(0.75, 1, 0.95, 1)
@@ -732,11 +891,51 @@ light_energy = 1.2
 omni_range = 12.0
 
 [node name="FeedScreen5" type="Node3D" parent="Props"]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -10, 0, -86)
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -15, 0, -42)
 script = ExtResource("prop")
 model = ExtResource("m_feed_screen")
 
 [node name="Slogan" type="Label3D" parent="Props/FeedScreen5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
+text = "PRAYER IS A SYMPTOM.\nREPORT IT."
+font_size = 96
+pixel_size = 0.0045
+modulate = Color(0.75, 1, 0.95, 1)
+outline_size = 0
+line_spacing = -8.0
+
+[node name="Glow" type="OmniLight3D" parent="Props/FeedScreen5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 2.5)
+light_color = Color(0.3, 0.9, 0.85, 1)
+light_energy = 1.2
+omni_range = 12.0
+
+[node name="FeedScreen6" type="Node3D" parent="Props"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 15, 0, -58)
+script = ExtResource("prop")
+model = ExtResource("m_feed_screen")
+
+[node name="Slogan" type="Label3D" parent="Props/FeedScreen6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
+text = "THE SPIRE\nLOVES YOU."
+font_size = 96
+pixel_size = 0.0045
+modulate = Color(0.75, 1, 0.95, 1)
+outline_size = 0
+line_spacing = -8.0
+
+[node name="Glow" type="OmniLight3D" parent="Props/FeedScreen6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 2.5)
+light_color = Color(0.3, 0.9, 0.85, 1)
+light_energy = 1.2
+omni_range = 12.0
+
+[node name="FeedScreen7" type="Node3D" parent="Props"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -10, 0, -86)
+script = ExtResource("prop")
+model = ExtResource("m_feed_screen")
+
+[node name="Slogan" type="Label3D" parent="Props/FeedScreen7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0.25)
 text = "SWAMP DRAINED: 100%\nHAVE A NICE DAY."
 font_size = 96
@@ -745,7 +944,7 @@ modulate = Color(0.75, 1, 0.95, 1)
 outline_size = 0
 line_spacing = -8.0
 
-[node name="Glow" type="OmniLight3D" parent="Props/FeedScreen5"]
+[node name="Glow" type="OmniLight3D" parent="Props/FeedScreen7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 2.5)
 light_color = Color(0.3, 0.9, 0.85, 1)
 light_energy = 1.2
@@ -843,6 +1042,133 @@ omni_range = 13.0
 shadow_enabled = false
 script = ExtResource("flicker")
 
+[node name="StreetLight9" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -60, 0, -24)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+
+[node name="StreetLight10" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -95, 0, 20)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+script = ExtResource("flicker")
+
+[node name="StreetLight11" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -106, 0, -20)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+
+[node name="StreetLight12" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -118, 0, -36)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="StreetLight13" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 60, 0, -36)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="StreetLight14" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 92, 0, -24)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+
+[node name="StreetLight15" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 118, 0, -26)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+script = ExtResource("flicker")
+
+[node name="StreetLight16" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 140, 0, -24)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+
+[node name="StreetLight17" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.8, 0, -112)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+script = ExtResource("flicker")
+
+[node name="StreetLight18" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.8, 0, -140)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="StreetLight19" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.8, 0, 104)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+
+[node name="StreetLight20" type="Node3D" parent="Lights"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.8, 0, 128)
+script = ExtResource("prop")
+model = ExtResource("m_street_light")
+
+[node name="Lamp" type="OmniLight3D" parent="Lights/StreetLight20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+omni_range = 13.0
+shadow_enabled = false
+script = ExtResource("flicker")
+
 [node name="BrokenWall" type="Node3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -3)
 script = ExtResource("prop")
@@ -872,6 +1198,457 @@ model = ExtResource("m_broken_wall")
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 29, 0, -12)
 script = ExtResource("prayer")
 model = ExtResource("m_antique_cross")
+
+[node name="ComfyPodBlock4" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock5" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock6" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock7" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock8" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock9" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 112)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock10" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -60, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock11" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -36, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock12" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -12, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock13" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 12, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock14" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 36, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="ComfyPodBlock15" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 60, 0, 136)
+script = ExtResource("prop")
+model = ExtResource("m_comfy_pod_block")
+
+[node name="RubblePile9" type="Node3D" parent="Props"]
+transform = Transform3D(0.309, 0, -0.9511, 0, 1, 0, 0.9511, 0, 0.309, -24, 0, 124)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="RubblePile10" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30, 0, 150)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="RubblePile11" type="Node3D" parent="Props"]
+transform = Transform3D(-0.866, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866, -50, 0, 150)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="BrokenWall6" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -104)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="BrokenWall7" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -104)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="BrokenWall8" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -122)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="BrokenWall9" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -128)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="BrokenWall10" type="Node3D" parent="Props"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -8, 0, -140)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="BrokenWall11" type="Node3D" parent="Props"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 10, 0, -146)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="ForestSwampPatch" type="Node3D" parent="Props"]
+transform = Transform3D(-1.9696, 0, -0.3473, 0, 2, 0, 0.3473, 0, -1.9696, -34, 0, -118)
+script = ExtResource("prop")
+model = ExtResource("m_forest_swamp_patch")
+collision = false
+
+[node name="ForestSwampPatch2" type="Node3D" parent="Props"]
+transform = Transform3D(-2, 0, 0, 0, 2, 0, -0, 0, -2, 36, 0, -130)
+script = ExtResource("prop")
+model = ExtResource("m_forest_swamp_patch")
+collision = false
+
+[node name="ForestSwampPatch3" type="Node3D" parent="Props"]
+transform = Transform3D(-1, 0, 1.7321, 0, 2, 0, -1.7321, 0, -1, -48, 0, -146)
+script = ExtResource("prop")
+model = ExtResource("m_forest_swamp_patch")
+collision = false
+
+[node name="ForestSwampPatch4" type="Node3D" parent="Props"]
+transform = Transform3D(-0.3473, 0, -1.9696, 0, 2, 0, 1.9696, 0, -0.3473, 52, 0, -110)
+script = ExtResource("prop")
+model = ExtResource("m_forest_swamp_patch")
+collision = false
+
+[node name="DeadTree6" type="Node3D" parent="Props"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -26, 0, -100)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="DeadTree7" type="Node3D" parent="Props"]
+transform = Transform3D(0.4384, 0, -0.8988, 0, 1, 0, 0.8988, 0, 0.4384, 28, 0, -112)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="DeadTree8" type="Node3D" parent="Props"]
+transform = Transform3D(-0.6157, 0, 0.788, 0, 1, 0, -0.788, 0, -0.6157, -40, 0, -136)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="DeadTree9" type="Node3D" parent="Props"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 44, 0, -150)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="DeadTree10" type="Node3D" parent="Props"]
+transform = Transform3D(-0.9511, 0, -0.309, 0, 1, 0, 0.309, 0, -0.9511, -12, 0, -126)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="RubblePile12" type="Node3D" parent="Props"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 6, 0, -118)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="StreetBarrier8" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -154)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="StreetBarrier9" type="Node3D" parent="Props"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 4, 0, -154)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="CityBlockA4" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -134, 0, 22)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_a")
+
+[node name="CityBlockC4" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -134, 0, -6)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_c")
+
+[node name="CityBlockD5" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -134, 0, -54)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_d")
+
+[node name="CityBlockB5" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -70, 0, 26)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_b")
+
+[node name="AbandonedApartment22" type="Node3D" parent="Buildings"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -76, 0, -64)
+script = ExtResource("prop")
+model = ExtResource("m_abandoned_apartment_2")
+
+[node name="CityBlockA5" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -104, 0, 56)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_a")
+
+[node name="CityBlockC5" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 0, -84)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_c")
+
+[node name="MarketStall" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -90, 0, 12)
+script = ExtResource("prop")
+model = ExtResource("m_rustic_wooden_hut")
+
+[node name="MarketStall2" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, -112, 0, 18)
+script = ExtResource("prop")
+model = ExtResource("m_rustic_wooden_hut")
+
+[node name="MarketStall3" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -90, 0, -12)
+script = ExtResource("prop")
+model = ExtResource("m_rustic_wooden_hut")
+
+[node name="MarketStall4" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, -112, 0, -14)
+script = ExtResource("prop")
+model = ExtResource("m_rustic_wooden_hut")
+
+[node name="WoodenCrateAndBarrels4" type="Node3D" parent="Props"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -92, 0, 2)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels5" type="Node3D" parent="Props"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -110, 0, 4)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels6" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94, 0, 30)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels7" type="Node3D" parent="Props"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -108, 0, -40)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels8" type="Node3D" parent="Props"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -92, 0, -52)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="OldWoodenCrate" type="Node3D" parent="Props"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -96, 0, -22)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_crate")
+
+[node name="OldWoodenCrate2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0, 36)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_crate")
+
+[node name="OldWoodenCrate3" type="Node3D" parent="Props"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -88, 0, 40)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_crate")
+
+[node name="OldWoodenFence" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -120, 0, -36)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="OldWoodenFence2" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -120, 0, -24)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="OldWoodenFence3" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, 40)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="CarVan3" type="Node3D" parent="Props"]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -98, 0, 44)
+script = ExtResource("prop")
+model = ExtResource("m_car_van")
+
+[node name="DeadTree11" type="Node3D" parent="Props"]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, -118, 0, 40)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="WaysideCross" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -122, 0, -30)
+script = ExtResource("prayer")
+model = ExtResource("m_antique_cross")
+
+[node name="ConvoyTruck" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, -52)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -52)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck3" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, -52)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck4" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, -68)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck5" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -68)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck6" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 112, 0, -62)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck7" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 126, 0, -54)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="ConvoyTruck8" type="Node3D" parent="Props"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 132, 0, -72)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="CityBlockD6" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 84, 0, 20)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_d")
+
+[node name="CityBlockB6" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 132, 0, 28)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_b")
+
+[node name="AbandonedApartment3" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, -100)
+script = ExtResource("prop")
+model = ExtResource("m_abandoned_apartment")
+
+[node name="CityBlockA6" type="Node3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -96)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_a")
+
+[node name="CityBlockC6" type="Node3D" parent="Buildings"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 104, 0, 42)
+script = ExtResource("prop")
+model = ExtResource("m_city_block_c")
+
+[node name="GarageWall" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, -7)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="GarageWall2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, -21)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="GarageWall3" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 106.5, 0, -14)
+script = ExtResource("prop")
+model = ExtResource("m_broken_wall")
+
+[node name="WoodenCrateAndBarrels9" type="Node3D" parent="Props"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 96, 0, -4)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels10" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 0, -2)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels11" type="Node3D" parent="Props"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 100, 0, -84)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="WoodenCrateAndBarrels12" type="Node3D" parent="Props"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 140, 0, -46)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="StreetBarrier10" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 76, 0, -40)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="StreetBarrier11" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 76, 0, -20)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="StreetBarrier12" type="Node3D" parent="Props"]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 145, 0, -42)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="StreetBarrier13" type="Node3D" parent="Props"]
+transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, 145, 0, -18)
+script = ExtResource("prop")
+model = ExtResource("m_street_barrier")
+
+[node name="RubblePile13" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 90, 0, -36)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="RubblePile14" type="Node3D" parent="Props"]
+transform = Transform3D(-0.4695, 0, 0.8829, 0, 1, 0, -0.8829, 0, -0.4695, 118, 0, -38)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="RubblePile15" type="Node3D" parent="Props"]
+transform = Transform3D(-0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, -0.6428, 130, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_rubble_pile")
+
+[node name="AntenaTower" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -88)
+script = ExtResource("prop")
+model = ExtResource("m_antena_tower")
+
+[node name="HighwaySign" type="Node3D" parent="Props"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 138, 0, -38)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_signpost")
+
+[node name="Sign" type="Label3D" parent="Props/HighwaySign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0.2)
+text = "EAST HIGHWAY\nTHE RUST FLATS  >"
+font_size = 64
+pixel_size = 0.006
+modulate = Color(0.95, 0.85, 0.6, 1)
+outline_size = 12
+billboard = 1
+
+[node name="FrenCar" parent="Vehicles" instance=ExtResource("car")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 114, 0.4, -14)
 
 [node name="Cross" type="Node3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 80)
@@ -930,12 +1707,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -52)
 script = ExtResource("pickup")
 item = "shells"
 
+[node name="Herbs5" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0, 20)
+script = ExtResource("pickup")
+item = "herbs"
+
+[node name="Bullets4" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115, 0, 6)
+script = ExtResource("pickup")
+item = "bullets"
+
+[node name="Shells2" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, -42)
+script = ExtResource("pickup")
+item = "shells"
+
+[node name="Bullets5" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, -36)
+script = ExtResource("pickup")
+item = "bullets"
+
+[node name="Herbs6" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -8)
+script = ExtResource("pickup")
+item = "herbs"
+
+[node name="Shells3" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 0, -60)
+script = ExtResource("pickup")
+item = "shells"
+
+[node name="Herbs7" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 104)
+script = ExtResource("pickup")
+item = "herbs"
+
+[node name="Herbs8" type="Node3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -128)
+script = ExtResource("pickup")
+item = "herbs"
+
 [node name="TruckCage" type="Node3D" parent="Frens"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -41.5)
 script = ExtResource("cage")
 fren_id = "lowtown_fren_1"
-display_name = "a fren from the prison truck"
+display_name = "Pip, from the prison truck"
 free_radius = 5.0
+freed_lines = [["Pip", "You... you're awake? Nobody wakes up."], ["Fren", "The Feed went quiet. Where is everyone?"], ["Pip", "Trucks. Every night. They load the pods and drive them east, out to the Rust Flats."], ["Pip", "There's a camp out there. Hundreds of us, in cages, plugged into the Feed."], ["Fren", "The Rust Flats? That's days of walking across nothing."], ["Pip", "So don't walk. There's an old car in the depot, east past the rail yard. Nobody's touched it in years."], ["The Voice", "Go east, Fren. They are waiting for you."]]
+story_flag = "heard_rust_flats"
 
 [node name="Cage" type="Node3D" parent="Frens/TruckCage"]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
@@ -952,8 +1771,9 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 13.3)
 script = ExtResource("cage")
 fren_id = "lowtown_fren_2"
-display_name = "a fren hiding in the alley"
+display_name = "Moss, hiding in the alley"
 free_radius = 5.0
+freed_lines = [["Moss", "Shh! The Sentinels walk the same loop every night."], ["Moss", "Stay out of their sight and they never look twice. Crouch with HIDE and they barely see you at all."], ["Moss", "But if you shoot, the whole street hears it."]]
 
 [node name="Cage" type="Node3D" parent="Frens/AlleyCage"]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
@@ -970,8 +1790,9 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -54)
 script = ExtResource("cage")
 fren_id = "lowtown_fren_3"
-display_name = "a fren chained at the relay"
+display_name = "Drizzle, chained at the relay"
 free_radius = 5.0
+freed_lines = [["Drizzle", "The relay tower talks to the Spire. When lightning hits it, the Feed stutters."], ["Drizzle", "That's when I can think. Like now. Thank you, fren."]]
 
 [node name="Cage" type="Node3D" parent="Frens/RelayCage"]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
@@ -981,6 +1802,25 @@ model = ExtResource("m_frog_nest")
 [node name="Prisoner" type="Node3D" parent="Frens/RelayCage"]
 script = ExtResource("npc")
 model = ExtResource("m_fren_rain_animated")
+collision = false
+visible = false
+
+[node name="MarketCage" type="Node3D" parent="Frens"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 0)
+script = ExtResource("cage")
+fren_id = "lowtown_fren_4"
+display_name = "Ash, hung in the market"
+free_radius = 5.0
+freed_lines = [["Ash", "They hung this cage in the market so everyone would see."], ["Ash", "Nobody looked. Nobody ever looks up from the Feed."], ["Ash", "There's an old wayside cross at the end of the market. Pray there, fren. It helps."]]
+
+[node name="Cage" type="Node3D" parent="Frens/MarketCage"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_frog_nest")
+
+[node name="Prisoner" type="Node3D" parent="Frens/MarketCage"]
+script = ExtResource("npc")
+model = ExtResource("m_fren_scarf_animated")
 collision = false
 visible = false
 
@@ -996,9 +1836,12 @@ ranged = true
 flies = true
 attack_damage = 4
 attack_cooldown = 2.0
+patrol_radius = 16.0
+fov_deg = 220.0
+sight_range = 20.0
 
 [node name="Sentinel" type="CharacterBody3D" parent="Enemies"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -2, 0, -6)
 script = ExtResource("enemy")
 display_name = "Sentinel"
 kind = 0
@@ -1008,6 +1851,8 @@ speed = 2.5
 ranged = true
 attack_damage = 6
 attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
 
 [node name="Sentinel2" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -52)
@@ -1020,9 +1865,11 @@ speed = 2.5
 ranged = true
 attack_damage = 6
 attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
 
 [node name="Sentinel3" type="CharacterBody3D" parent="Enemies"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -57)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, -57)
 script = ExtResource("enemy")
 display_name = "Sentinel"
 kind = 0
@@ -1032,6 +1879,8 @@ speed = 2.5
 ranged = true
 attack_damage = 6
 attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
 
 [node name="Watcher2" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6, -62)
@@ -1045,6 +1894,9 @@ ranged = true
 flies = true
 attack_damage = 4
 attack_cooldown = 2.0
+patrol_radius = 16.0
+fov_deg = 220.0
+sight_range = 20.0
 
 [node name="TheRot" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -36, 0, -32)
@@ -1055,6 +1907,134 @@ model = ExtResource("m_forest_monster_animated")
 max_hp = 70
 speed = 4.0
 attack_damage = 12
+patrol_radius = 10.0
+walk_speed_ratio = 0.35
+
+[node name="Sentinel4" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -96, 0, -30)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2_animated")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
+
+[node name="Watcher3" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 6, 16)
+script = ExtResource("enemy")
+display_name = "Watcher"
+kind = 0
+model = ExtResource("m_drone")
+max_hp = 30
+speed = 3.5
+ranged = true
+flies = true
+attack_damage = 4
+attack_cooldown = 2.0
+patrol_radius = 16.0
+fov_deg = 220.0
+sight_range = 20.0
+
+[node name="TheRot2" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -116, 0, 30)
+script = ExtResource("enemy")
+display_name = "The Rot"
+kind = 1
+model = ExtResource("m_forest_monster_animated")
+max_hp = 70
+speed = 4.0
+attack_damage = 12
+patrol_radius = 10.0
+walk_speed_ratio = 0.35
+
+[node name="Sentinel5" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 90, 0, -42)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2_animated")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
+
+[node name="Sentinel6" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 124, 0, -40)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2_animated")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
+
+[node name="Sentinel7" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 104, 0, -2)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2_animated")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
+
+[node name="Watcher4" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 6, -28)
+script = ExtResource("enemy")
+display_name = "Watcher"
+kind = 0
+model = ExtResource("m_drone")
+max_hp = 30
+speed = 3.5
+ranged = true
+flies = true
+attack_damage = 4
+attack_cooldown = 2.0
+patrol_radius = 16.0
+fov_deg = 220.0
+sight_range = 20.0
+
+[node name="Sentinel8" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -122)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2_animated")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+patrol_radius = 10.0
+fov_deg = 130.0
+
+[node name="TheRot3" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30, 0, -140)
+script = ExtResource("enemy")
+display_name = "The Rot"
+kind = 1
+model = ExtResource("m_forest_monster_animated")
+max_hp = 70
+speed = 4.0
+attack_damage = 12
+patrol_radius = 10.0
+walk_speed_ratio = 0.35
 
 [node name="Enforcer" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -89)
@@ -1065,9 +2045,21 @@ model = ExtResource("m_armored_warrior_animated")
 max_hp = 80
 speed = 3.0
 attack_damage = 12
+patrol_radius = 0.0
+leash = 30.0
+
+[node name="ToRustFlats" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, 4, -30)
+script = ExtResource("exit")
+target_map = "res://scenes/maps/rust_flats.tscn"
+target_spawn = "FromLowtown"
+needs_vehicle = true
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/ToRustFlats"]
+shape = SubResource("highway_exit_shape")
 
 [node name="ToBog" type="Area3D" parent="Exits"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -97)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -157)
 script = ExtResource("exit")
 target_map = "res://scenes/maps/bog.tscn"
 target_spawn = "FromLowtown"

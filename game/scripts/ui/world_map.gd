@@ -8,7 +8,9 @@ extends Control
 const MINI_SIZE := 180.0
 const MINI_RANGE := 70.0        ## meters across the minimap
 const SNAPSHOT_PX := 1024
-const REGION_NAMES := {"lowtown": "Lowtown", "bog": "The Bog", "thornwood": "The Thornwood"}
+const REGION_NAMES := {"lowtown": "Lowtown", "bog": "The Bog", "thornwood": "The Thornwood",
+		"rust_flats": "The Rust Flats"}
+const C_CAR := Color(0.55, 0.85, 0.95)
 
 const C_FREN := Color(0.95, 0.25, 0.15)
 const C_CAGED := Color(0.45, 1.0, 0.35)
@@ -61,7 +63,7 @@ func _snapshot() -> void:
 	add_child(vp)
 
 	var hidden: Array[Node3D] = []   # keep moving things out of the picture
-	for group in ["player", "enemy"]:
+	for group in ["player", "enemy", "vehicle"]:
 		for n in get_tree().get_nodes_in_group(group):
 			if n is Node3D and n.visible:
 				n.visible = false
@@ -208,6 +210,11 @@ func _draw_markers(rect: Rect2, center: Vector2, meters: float, full: bool) -> v
 		v = v.clamp(rect.position + Vector2.ONE * 12, rect.end - Vector2.ONE * 12)
 		_exit_marker(v, rect, full, font, ex.target_map)
 
+	for car in get_tree().get_nodes_in_group("vehicle"):
+		var v: Vector2 = to_px.call(car.global_position)
+		if inside.call(v) and not car.driver:
+			_car_marker(v, 1.0 if full else 0.7)
+
 	var p := _player()
 	if p:
 		var v: Vector2 = to_px.call(p.global_position)
@@ -225,6 +232,13 @@ func _fren_marker(v: Vector2, freed: bool, r: float) -> void:
 		draw_circle(v, r, C_CAGED)
 		draw_rect(Rect2(v + Vector2(-1.5, -r * 0.6), Vector2(3, r * 0.75)), Color.BLACK)
 		draw_rect(Rect2(v + Vector2(-1.5, r * 0.3), Vector2(3, 3)), Color.BLACK)
+
+
+func _car_marker(v: Vector2, k: float) -> void:
+	draw_rect(Rect2(v - Vector2(10, 6) * k - Vector2.ONE * 2, Vector2(20, 12) * k + Vector2.ONE * 4), Color.BLACK)
+	draw_rect(Rect2(v - Vector2(10, 6) * k, Vector2(20, 12) * k), C_CAR)
+	for wx in [-6.0, 6.0]:
+		draw_circle(v + Vector2(wx, 6) * k, 3.0 * k, Color.BLACK)
 
 
 func _cross(v: Vector2, r: float) -> void:
@@ -257,7 +271,7 @@ func _exit_marker(v: Vector2, rect: Rect2, full: bool, font: Font, target: Strin
 
 func _draw_legend(font: Font, at: Vector2) -> void:
 	var rows := [["fren", "Fren"], ["caged", "Caged fren"], ["freed", "Freed fren"], ["prayer", "Prayer cross"],
-			["item", "Item"], ["exit", "Way out"]]
+			["item", "Item"], ["car", "Car"], ["exit", "Way out"]]
 	var y := at.y
 	_text(font, Vector2(at.x, y), "LEGEND", 18, Color(0.95, 0.9, 0.75), 200, HORIZONTAL_ALIGNMENT_LEFT)
 	y += 34
@@ -269,6 +283,7 @@ func _draw_legend(font: Font, at: Vector2) -> void:
 			"freed": _fren_marker(c, true, 8)
 			"prayer": _cross(c, 9)
 			"item": draw_texture_rect(Items.icon("herbs"), Rect2(c - Vector2.ONE * 11, Vector2.ONE * 22), false)
+			"car": _car_marker(c, 0.9)
 			"exit": draw_colored_polygon(PackedVector2Array([c + Vector2(0, -10), c + Vector2(9, 6), c + Vector2(-9, 6)]), C_EXIT)
 		_text(font, Vector2(at.x + 32, y), row[1], 16, Color(0.85, 0.85, 0.8), 200, HORIZONTAL_ALIGNMENT_LEFT)
 		y += 32
