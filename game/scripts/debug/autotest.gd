@@ -41,47 +41,110 @@ func _tap(action: String) -> void:
 
 func _run() -> void:
 	await _wait(90)
-	await _shot("1_spawn")
+	await _shot("01_idle")
 
-	# walk forward for a second
-	Input.action_press("move_forward")
-	await _wait(60)
-	Input.action_release("move_forward")
-	print("[autotest] walked to ", _player().global_position)
+	# Animations, filmed from the side: strafing right makes Fren face right of camera.
+	_player().cam_rig.pitch = -0.15
+	Input.action_press("move_right", 0.45)
+	await _wait(40)
+	await _shot("02_walk")
+	Input.action_press("move_right", 1.0)
+	await _wait(30)
+	await _shot("03_run")
+	await _tap("jump")
+	await _wait(6)
+	await _shot("04_jump")
+	Input.action_release("move_right")
+	await _wait(40)
+	await _tap("hide")
+	await _wait(25)
+	await _shot("05_hide")
+	Input.action_press("move_right", 1.0)
+	await _wait(30)
+	await _shot("06_sneak")
+	Input.action_release("move_right")
+	await _tap("hide")
+	await _wait(20)
+
+	# weapons (start with blade): sword swing, then gun, then fists
+	await _tap("attack")
+	await _wait(6)
+	await _shot("07_sword")
+	await _wait(30)
+	await _tap("swap_weapon")
+	await _wait(10)
+	await _tap("attack")
+	await _wait(1)
+	await _shot("08_shoot")
+	await _wait(30)
+	await _tap("swap_weapon")
+	await _wait(10)
+	await _tap("attack")
+	await _wait(9)
+	await _shot("09_fight")
+	await _wait(30)
 
 	# free Brother Maige
 	_player().global_position = Vector3(20, 0.2, -9.5)
 	_player().cam_rig.yaw = 0.0
 	await _wait(30)
-	await _shot("2_maige_cage")
 	await _tap("emote")
 	await _wait(40)
 	print("[autotest] freed: ", Game.freed_frens)
-	await _shot("3_maige_freed")
+	await _shot("10_maige_freed")
 
 	# POV
 	await _tap("toggle_view")
 	await _wait(10)
-	print("[autotest] pov after toggle: ", _player().cam_rig.pov, " arm len: ", _player().cam_rig.arm.spring_length)
-	await _shot("4_pov")
+	print("[autotest] pov: ", _player().cam_rig.pov)
 	await _tap("toggle_view")
 
-	# fight a Sentinel with the gun
+	# stealth: hidden Fren is not noticed by a Sentinel 10 m away
+	await _tap("hide")
 	_player().global_position = Vector3(0, 0.2, -16)
 	_player().cam_rig.yaw = 0.0
-	await _tap("swap_weapon")
 	var sentinel := get_tree().current_scene.get_node("Enemies/Sentinel1") as Enemy
-	print("[autotest] sentinel hp before: ", sentinel.hp)
-	Input.action_press("attack")
+	var hp_before := _player().hp
 	await _wait(90)
-	await _shot("5_combat")
+	print("[autotest] hidden near sentinel: player hp ", hp_before, " -> ", _player().hp)
+	await _tap("hide")
+
+	# fight the Sentinel with the gun (weapon is fists now: two swaps -> gun)
+	await _tap("swap_weapon")
+	await _tap("swap_weapon")
+	print("[autotest] weapon: ", _player().combat.weapon_name(), "  sentinel hp before: ", sentinel.hp)
+	Input.action_press("attack")
+	await _wait(120)
+	await _shot("11_combat")
 	Input.action_release("attack")
 	print("[autotest] sentinel hp after: ", sentinel.hp if is_instance_valid(sentinel) else "destroyed",
 			"  player hp: ", _player().hp)
 
+	# rigged characters: Specs cheering by the hut, a Gator-Hound attacking,
+	# and an Ascended Guard kneeling once melee breaks the augment.
+	_player().global_position = Vector3(-3.5, 0.2, 1.5)
+	_player().cam_rig.yaw = 0.0
+	Game.frens_changed.emit(Game.freed_frens.size())
+	await _wait(30)
+	await _shot("13_specs")
+	var gator := get_tree().current_scene.get_node_or_null("Enemies/GatorHound") as Enemy
+	_player().global_position = gator.global_position + Vector3(0, 0.2, 7)
+	await _wait(70)
+	print("[autotest] gator: ", gator.global_position if is_instance_valid(gator) else "gone", " anim ", gator._anim.current_animation if is_instance_valid(gator) and gator._anim else "-")
+	await _shot("14_gator_attack")
+	await _tap("swap_weapon")   # gun -> fists
+	_player().global_position = Vector3(-22, 0.2, -28)
+	var guard := get_tree().current_scene.get_node("Enemies/AscendedGuard") as Enemy
+	Input.action_press("attack")
+	await _wait(480)
+	Input.action_release("attack")
+	await _wait(30)
+	print("[autotest] ascended guard freed: ", guard._done, " hp ", guard.hp, "/", guard.max_hp, " pos ", guard.global_position, " anim ", guard._anim.current_animation if guard._anim else "-")
+	await _shot("15_ascended_kneel")
+
 	# travel to the Thornwood
 	Game.travel("res://scenes/maps/thornwood.tscn", "FromBog")
 	await _wait(120)
-	await _shot("6_thornwood")
-	print("[autotest] map: ", get_tree().current_scene.name, " player at ", _player().global_position)
+	await _shot("12_thornwood")
+	print("[autotest] map: ", get_tree().current_scene.name)
 	get_tree().quit()

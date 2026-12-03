@@ -36,9 +36,9 @@
 | dragon crocodile | Leviathan (boss) | Drowned Marsh | 20000 | 8.0 | ✅ |
 | undead knight | The Revenant (boss) | Old Parish | 15000 | 2.4 | ✅ |
 | armored warrior | Ser Malachar | High Places | 15000 | 2.2 | ✅ |
-| ancient magic sword | Sword of the Spirit | High Places | 3000 | 1.2 | — |
-| ancient dagger | Weapon | — | 1500 | 0.4 | — |
-| rusty handgun | Weapon | — | 2000 | 0.3 | — |
+| ancient magic sword | Sword-in-the-rock pickup (Sword of the Spirit scene) | High Places | 3000 | 1.2 | — |
+| ancient dagger | Dagger pickup (fused to a rock base) | — | 1500 | 0.4 | — |
+| rusty handgun | Handgun pickup (fused to a rock base) | — | 2000 | 0.3 | — |
 | sniper rifle | Weapon | — | 3000 | 1.2 | — |
 | coin | Lilycoin pickup | all | 300 | 0.3 | — |
 | ancient treasure chest | Loot chest | all | 3000 | 0.8 | — |
@@ -93,6 +93,10 @@
 - The Stranger (plain robed traveller, face softly lit or hooded. Keep it reverent)
 - 4–6 generic fren variants for freed frens (different hats, colors, a granny fren, a tadpole kid)
 - Ascended soldier (regular human-augmented enemy, the non-lethal "redeemable" type)
+
+**Hand-held weapons**: the generated dagger, sword and handgun are fused to rock bases, so Fren
+currently holds simple placeholders from `tools/blender/make_weapons.py`. Generate isolated versions
+("single object, no base, no ground") to replace them.
 
 **World**
 - Swamp drainage pump (Act I objective)
