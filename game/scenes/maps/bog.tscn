@@ -1,0 +1,400 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/map.gd" id="map"]
+[ext_resource type="Script" path="res://scripts/world/static_prop.gd" id="prop"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
+[ext_resource type="Script" path="res://scripts/world/cage.gd" id="cage"]
+[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://assets/models/rustic_wooden_hut.glb" id="m_rustic_wooden_hut"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_blanket.glb" id="m_fren_blanket"]
+[ext_resource type="PackedScene" path="res://assets/models/wood.glb" id="m_wood"]
+[ext_resource type="PackedScene" path="res://assets/models/old_wooden_fence.glb" id="m_old_wooden_fence"]
+[ext_resource type="PackedScene" path="res://assets/models/swamp_pond.glb" id="m_swamp_pond"]
+[ext_resource type="PackedScene" path="res://assets/models/forest_swamp_patch.glb" id="m_forest_swamp_patch"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bridge.glb" id="m_wooden_bridge"]
+[ext_resource type="PackedScene" path="res://assets/models/lily_pad.glb" id="m_lily_pad"]
+[ext_resource type="PackedScene" path="res://assets/models/frog_nest.glb" id="m_frog_nest"]
+[ext_resource type="PackedScene" path="res://assets/models/abandoned_wooden_boat.glb" id="m_abandoned_wooden_boat"]
+[ext_resource type="PackedScene" path="res://assets/models/mushroom.glb" id="m_mushroom"]
+[ext_resource type="PackedScene" path="res://assets/models/dead_tree.glb" id="m_dead_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_and_barrels.glb" id="m_wooden_crate_and_barrels"]
+[ext_resource type="PackedScene" path="res://assets/models/military_cargo.glb" id="m_military_cargo"]
+[ext_resource type="PackedScene" path="res://assets/models/maige_fren.glb" id="m_maige_fren"]
+[ext_resource type="PackedScene" path="res://assets/models/fren.glb" id="m_fren"]
+[ext_resource type="PackedScene" path="res://assets/models/robot_2.glb" id="m_robot_2"]
+[ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="m_drone"]
+[ext_resource type="PackedScene" path="res://assets/models/crocodile.glb" id="m_crocodile"]
+[ext_resource type="PackedScene" path="res://assets/models/armored_warrior.glb" id="m_armored_warrior"]
+[ext_resource type="PackedScene" path="res://assets/models/robot.glb" id="m_robot"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.35, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.55, 0.6, 0.5, 1)
+ground_horizon_color = Color(0.55, 0.6, 0.5, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.55, 0.6, 0.5, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="ground_mat"]
+albedo_color = Color(0.27, 0.3, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_mat")
+size = Vector2(250, 250)
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(250, 1, 250)
+
+[sub_resource type="BoxShape3D" id="wall_shape"]
+size = Vector3(250, 20, 2)
+
+[sub_resource type="BoxShape3D" id="exit_ToThornwood"]
+size = Vector3(24, 8, 4)
+
+[node name="Bog" type="Node3D"]
+script = ExtResource("map")
+map_name = "The Bog"
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground_shape")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="Wall0" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 10, -125)
+shape = SubResource("wall_shape")
+
+[node name="Wall1" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 10, 125)
+shape = SubResource("wall_shape")
+
+[node name="Wall2" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -125, 10, 0)
+shape = SubResource("wall_shape")
+
+[node name="Wall3" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 125, 10, 0)
+shape = SubResource("wall_shape")
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Frens" type="Node3D" parent="."]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Exits" type="Node3D" parent="."]
+
+[node name="Default" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+
+[node name="FromThornwood" type="Marker3D" parent="Spawns"]
+transform = Transform3D(-1, 0, -1.225e-16, 0, 1, 0, 1.225e-16, 0, -1, 0, 0.1, -100)
+
+[node name="FrensHut" type="Node3D" parent="Props"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -8, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_rustic_wooden_hut")
+
+[node name="FrensBlanket" type="Node3D" parent="Props"]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, -4, 0, 3)
+script = ExtResource("prop")
+model = ExtResource("m_fren_blanket")
+collision = false
+
+[node name="Firewood" type="Node3D" parent="Props"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -4.5, 0, -3)
+script = ExtResource("prop")
+model = ExtResource("m_wood")
+
+[node name="Fence0" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -12, 0, 7)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="Fence1" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -9, 0, 7)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="Fence2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 7)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="Fence3" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3, 0, 7)
+script = ExtResource("prop")
+model = ExtResource("m_old_wooden_fence")
+
+[node name="Pond" type="Node3D" parent="Props"]
+transform = Transform3D(4, 0, -0, 0, 4, 0, 0, 0, 4, 12, 0, 10)
+script = ExtResource("prop")
+model = ExtResource("m_swamp_pond")
+collision = false
+
+[node name="SwampPatch" type="Node3D" parent="Props"]
+transform = Transform3D(2.298, 0, -1.928, 0, 3, 0, 1.928, 0, 2.298, -14, 0, 16)
+script = ExtResource("prop")
+model = ExtResource("m_forest_swamp_patch")
+collision = false
+
+[node name="Bridge" type="Node3D" parent="Props"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 12, 0, 1)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_bridge")
+collision = false
+
+[node name="LilyPad0" type="Node3D" parent="Props"]
+transform = Transform3D(1.5, 0, -0, 0, 1.5, 0, 0, 0, 1.5, 9, 0.05, 12)
+script = ExtResource("prop")
+model = ExtResource("m_lily_pad")
+collision = false
+
+[node name="LilyPad1" type="Node3D" parent="Props"]
+transform = Transform3D(0.513, 0, -1.41, 0, 1.5, 0, 1.41, 0, 0.513, 14, 0.05, 8)
+script = ExtResource("prop")
+model = ExtResource("m_lily_pad")
+collision = false
+
+[node name="LilyPad2" type="Node3D" parent="Props"]
+transform = Transform3D(-1.149, 0, -0.9642, 0, 1.5, 0, 0.9642, 0, -1.149, 15, 0.05, 13)
+script = ExtResource("prop")
+model = ExtResource("m_lily_pad")
+collision = false
+
+[node name="LilyPad3" type="Node3D" parent="Props"]
+transform = Transform3D(-1.299, 0, 0.75, 0, 1.5, 0, -0.75, 0, -1.299, 10, 0.05, 7)
+script = ExtResource("prop")
+model = ExtResource("m_lily_pad")
+collision = false
+
+[node name="Boat" type="Node3D" parent="Props"]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 20, 0, 18)
+script = ExtResource("prop")
+model = ExtResource("m_abandoned_wooden_boat")
+
+[node name="Mushroom0" type="Node3D" parent="Props"]
+transform = Transform3D(1.4, 0, -0, 0, 1.4, 0, 0, 0, 1.4, 22, 0, -16)
+script = ExtResource("prop")
+model = ExtResource("m_mushroom")
+
+[node name="Mushroom1" type="Node3D" parent="Props"]
+transform = Transform3D(0.6428, 0, -0.766, 0, 1, 0, 0.766, 0, 0.6428, 26, 0, -10)
+script = ExtResource("prop")
+model = ExtResource("m_mushroom")
+
+[node name="Mushroom2" type="Node3D" parent="Props"]
+transform = Transform3D(-0.2084, 0, -1.182, 0, 1.2, 0, 1.182, 0, -0.2084, 18, 0, -22)
+script = ExtResource("prop")
+model = ExtResource("m_mushroom")
+
+[node name="Mushroom3" type="Node3D" parent="Props"]
+transform = Transform3D(-0.6928, 0, -0.4, 0, 0.8, 0, 0.4, 0, -0.6928, 28, 0, -18)
+script = ExtResource("prop")
+model = ExtResource("m_mushroom")
+
+[node name="DeadTree0" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 30, 0, 12)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="DeadTree1" type="Node3D" parent="Props"]
+transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, -28, 0, -24)
+script = ExtResource("prop")
+model = ExtResource("m_dead_tree")
+
+[node name="Crates" type="Node3D" parent="Props"]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6, 0, -40)
+script = ExtResource("prop")
+model = ExtResource("m_wooden_crate_and_barrels")
+
+[node name="MaigeCage" type="Node3D" parent="Frens"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 20, 0, -13)
+script = ExtResource("cage")
+fren_id = "maige"
+display_name = "Brother Maige"
+free_radius = 5.0
+
+[node name="Cage" type="Node3D" parent="Frens/MaigeCage"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_frog_nest")
+
+[node name="Prisoner" type="Node3D" parent="Frens/MaigeCage"]
+script = ExtResource("prop")
+model = ExtResource("m_maige_fren")
+collision = false
+visible = false
+
+[node name="BogFrenCage" type="Node3D" parent="Frens"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -12, 0, -16)
+script = ExtResource("cage")
+fren_id = "bog_fren_1"
+display_name = "a Bog fren"
+free_radius = 5.0
+
+[node name="Cage" type="Node3D" parent="Frens/BogFrenCage"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_frog_nest")
+
+[node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage"]
+transform = Transform3D(-1, 0, -1.225e-16, 0, 1, 0, 1.225e-16, 0, -1, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_fren")
+collision = false
+visible = false
+
+[node name="BogFrenCage2" type="Node3D" parent="Frens"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+script = ExtResource("cage")
+fren_id = "bog_fren_2"
+display_name = "a Bog fren"
+free_radius = 5.0
+
+[node name="Cage" type="Node3D" parent="Frens/BogFrenCage2"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_frog_nest")
+
+[node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage2"]
+script = ExtResource("prop")
+model = ExtResource("m_fren")
+collision = false
+visible = false
+
+[node name="BogFrenCage3" type="Node3D" parent="Frens"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -4)
+script = ExtResource("cage")
+fren_id = "bog_fren_3"
+display_name = "a Bog fren"
+free_radius = 5.0
+
+[node name="Cage" type="Node3D" parent="Frens/BogFrenCage3"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("prop")
+model = ExtResource("m_frog_nest")
+
+[node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage3"]
+script = ExtResource("prop")
+model = ExtResource("m_fren")
+collision = false
+visible = false
+
+[node name="PrisonTruck" type="Node3D" parent="Props"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -8, 0, -36)
+script = ExtResource("prop")
+model = ExtResource("m_military_cargo")
+
+[node name="Sentinel1" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+
+[node name="Sentinel2" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -30)
+script = ExtResource("enemy")
+display_name = "Sentinel"
+kind = 0
+model = ExtResource("m_robot_2")
+max_hp = 60
+speed = 2.5
+ranged = true
+attack_damage = 6
+attack_cooldown = 1.5
+
+[node name="Watcher" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 3, -22)
+script = ExtResource("enemy")
+display_name = "Watcher"
+kind = 0
+model = ExtResource("m_drone")
+max_hp = 30
+speed = 3.5
+ranged = true
+flies = true
+attack_damage = 4
+attack_cooldown = 2.0
+
+[node name="GatorHound" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 16, 0, 20)
+script = ExtResource("enemy")
+display_name = "Gator Hound"
+kind = 1
+model = ExtResource("m_crocodile")
+max_hp = 50
+speed = 4.5
+attack_damage = 10
+attack_cooldown = 1.0
+
+[node name="AscendedGuard" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -22, 0, -34)
+script = ExtResource("enemy")
+display_name = "Ascended Guard"
+kind = 2
+model = ExtResource("m_armored_warrior")
+max_hp = 80
+speed = 3.0
+attack_damage = 12
+
+[node name="Warden9" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -65)
+script = ExtResource("enemy")
+display_name = "Warden-9"
+kind = 0
+model = ExtResource("m_robot")
+max_hp = 400
+speed = 1.5
+sight_range = 30
+ranged = true
+preferred_distance = 12
+attack_damage = 12
+attack_cooldown = 2.0
+
+[node name="ToThornwood" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4, -118)
+script = ExtResource("exit")
+target_map = "res://scenes/maps/thornwood.tscn"
+target_spawn = "FromBog"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/ToThornwood"]
+shape = SubResource("exit_ToThornwood")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
