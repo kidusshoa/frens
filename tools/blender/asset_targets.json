@@ -1,0 +1,404 @@
+{
+ "abandoned aircraft 3d model.glb": {
+  "out": "abandoned_aircraft",
+  "tris": 8000,
+  "height_m": 6.0,
+  "tex": 512
+ },
+ "abandoned apartment 3d model.glb": {
+  "out": "abandoned_apartment",
+  "tris": 10000,
+  "height_m": 20.0,
+  "tex": 512
+ },
+ "abandoned apartment 3d model-2.glb": {
+  "out": "abandoned_apartment_2",
+  "tris": 10000,
+  "height_m": 20.0,
+  "tex": 512
+ },
+ "abandoned church 3d model.glb": {
+  "out": "abandoned_church",
+  "tris": 10000,
+  "height_m": 14.0,
+  "tex": 1024
+ },
+ "abandoned helicopter 3d model.glb": {
+  "out": "abandoned_helicopter",
+  "tris": 6000,
+  "height_m": 3.5,
+  "tex": 512
+ },
+ "abandoned wooden boat 3d model.glb": {
+  "out": "abandoned_wooden_boat",
+  "tris": 4000,
+  "height_m": 1.5,
+  "tex": 512
+ },
+ "ancient celtic cross 3d model.glb": {
+  "out": "ancient_celtic_cross",
+  "tris": 2000,
+  "height_m": 3.0,
+  "tex": 512
+ },
+ "ancient dagger 3d model.glb": {
+  "out": "ancient_dagger",
+  "tris": 1500,
+  "height_m": 0.4,
+  "tex": 512
+ },
+ "ancient magic sword 3d model.glb": {
+  "out": "ancient_magic_sword",
+  "tris": 3000,
+  "height_m": 1.2,
+  "tex": 512
+ },
+ "ancient mossy tree 3d model.glb": {
+  "out": "ancient_mossy_tree",
+  "tris": 6000,
+  "height_m": 10.0,
+  "tex": 512
+ },
+ "ancient stone fountain 3d model.glb": {
+  "out": "ancient_stone_fountain",
+  "tris": 5000,
+  "height_m": 2.5,
+  "tex": 512
+ },
+ "ancient stone portal 3d model.glb": {
+  "out": "ancient_stone_portal",
+  "tris": 5000,
+  "height_m": 5.0,
+  "tex": 512
+ },
+ "ancient treasure chest 3d model.glb": {
+  "out": "ancient_treasure_chest",
+  "tris": 3000,
+  "height_m": 0.8,
+  "tex": 512
+ },
+ "antena-tower.glb": {
+  "out": "antena_tower",
+  "tris": 4000,
+  "height_m": 30.0,
+  "tex": 512
+ },
+ "antique cross 3d model.glb": {
+  "out": "antique_cross",
+  "tris": 1500,
+  "height_m": 2.5,
+  "tex": 512
+ },
+ "armored warrior 3d model.glb": {
+  "out": "armored_warrior",
+  "tris": 15000,
+  "height_m": 2.2,
+  "tex": 1024
+ },
+ "boat.glb": {
+  "out": "boat",
+  "tris": 5000,
+  "height_m": 1.5,
+  "tex": 512
+ },
+ "car-van.glb": {
+  "out": "car_van",
+  "tris": 4000,
+  "height_m": 2.2,
+  "tex": 512
+ },
+ "cemetery gate 3d model.glb": {
+  "out": "cemetery_gate",
+  "tris": 4000,
+  "height_m": 4.0,
+  "tex": 512
+ },
+ "coin.glb": {
+  "out": "coin",
+  "tris": 300,
+  "height_m": 0.3,
+  "tex": 512
+ },
+ "crocodile.glb": {
+  "out": "crocodile",
+  "tris": 6000,
+  "height_m": 0.8,
+  "tex": 1024
+ },
+ "dead-tree.glb": {
+  "out": "dead_tree",
+  "tris": 4000,
+  "height_m": 7.0,
+  "tex": 512
+ },
+ "decaying tree log 3d model.glb": {
+  "out": "decaying_tree_log",
+  "tris": 2000,
+  "height_m": 0.8,
+  "tex": 512
+ },
+ "dragon crocodile 3d model.glb": {
+  "out": "dragon_crocodile",
+  "tris": 20000,
+  "height_m": 8.0,
+  "tex": 1024
+ },
+ "drone.glb": {
+  "out": "drone",
+  "tris": 3000,
+  "height_m": 0.8,
+  "tex": 512
+ },
+ "fly.glb": {
+  "out": "fly",
+  "tris": 1500,
+  "height_m": 0.4,
+  "tex": 512
+ },
+ "forest campsite 3d model.glb": {
+  "out": "forest_campsite",
+  "tris": 6000,
+  "height_m": 2.0,
+  "tex": 512
+ },
+ "forest monster 3d model.glb": {
+  "out": "forest_monster",
+  "tris": 8000,
+  "height_m": 2.5,
+  "tex": 1024
+ },
+ "forest monster 3d model (1).glb": {
+  "out": "forest_monster_2",
+  "tris": 20000,
+  "height_m": 6.0,
+  "tex": 1024
+ },
+ "forest swamp patch 3d model.glb": {
+  "out": "forest_swamp_patch",
+  "tris": 4000,
+  "height_m": 0.6,
+  "tex": 512
+ },
+ "fren.glb": {
+  "out": "fren",
+  "tris": 15000,
+  "height_m": 1.2,
+  "tex": 1024
+ },
+ "fren_blanket.glb": {
+  "out": "fren_blanket",
+  "tris": 6000,
+  "height_m": 0.8,
+  "tex": 512
+ },
+ "fren_car.glb": {
+  "out": "fren_car",
+  "tris": 10000,
+  "height_m": 1.6,
+  "tex": 1024
+ },
+ "fren_with_glass.glb": {
+  "out": "fren_with_glass",
+  "tris": 8000,
+  "height_m": 1.2,
+  "tex": 1024
+ },
+ "frog-nest.glb": {
+  "out": "frog_nest",
+  "tris": 3000,
+  "height_m": 1.5,
+  "tex": 512
+ },
+ "golden bee altar 3d model.glb": {
+  "out": "golden_bee_altar",
+  "tris": 4000,
+  "height_m": 2.0,
+  "tex": 512
+ },
+ "hanging vine branch 3d model.glb": {
+  "out": "hanging_vine_branch",
+  "tris": 1500,
+  "height_m": 3.0,
+  "tex": 512
+ },
+ "highway and asphalt.glb": {
+  "out": "highway_and_asphalt",
+  "tris": 3000,
+  "height_m": 2.0,
+  "tex": 512
+ },
+ "land.glb": {
+  "out": "land",
+  "tris": 4000,
+  "height_m": 2.0,
+  "tex": 512
+ },
+ "laser-hall.glb": {
+  "out": "laser_hall",
+  "tris": 8000,
+  "height_m": 6.0,
+  "tex": 512
+ },
+ "lily_pad.glb": {
+  "out": "lily_pad",
+  "tris": 800,
+  "height_m": 0.2,
+  "tex": 512
+ },
+ "maige_fren.glb": {
+  "out": "maige_fren",
+  "tris": 8000,
+  "height_m": 1.3,
+  "tex": 1024
+ },
+ "military_cargo.glb": {
+  "out": "military_cargo",
+  "tris": 3000,
+  "height_m": 2.6,
+  "tex": 512
+ },
+ "mossy rock formation 3d model.glb": {
+  "out": "mossy_rock_formation",
+  "tris": 3000,
+  "height_m": 3.0,
+  "tex": 512
+ },
+ "mushroom.glb": {
+  "out": "mushroom",
+  "tris": 4000,
+  "height_m": 3.0,
+  "tex": 512
+ },
+ "old chapel 3d model.glb": {
+  "out": "old_chapel",
+  "tris": 8000,
+  "height_m": 8.0,
+  "tex": 512
+ },
+ "old wooden crate 3d model.glb": {
+  "out": "old_wooden_crate",
+  "tris": 1000,
+  "height_m": 0.8,
+  "tex": 512
+ },
+ "old wooden fence 3d model.glb": {
+  "out": "old_wooden_fence",
+  "tris": 1500,
+  "height_m": 1.2,
+  "tex": 512
+ },
+ "robot.glb": {
+  "out": "robot",
+  "tris": 20000,
+  "height_m": 4.0,
+  "tex": 1024
+ },
+ "robot-2.glb": {
+  "out": "robot_2",
+  "tris": 8000,
+  "height_m": 2.2,
+  "tex": 1024
+ },
+ "rocky cliff 3d model.glb": {
+  "out": "rocky_cliff",
+  "tris": 5000,
+  "height_m": 12.0,
+  "tex": 512
+ },
+ "ruined stone path 3d model.glb": {
+  "out": "ruined_stone_path",
+  "tris": 2000,
+  "height_m": 0.3,
+  "tex": 512
+ },
+ "rustic wooden hut 3d model.glb": {
+  "out": "rustic_wooden_hut",
+  "tris": 6000,
+  "height_m": 4.0,
+  "tex": 512
+ },
+ "rusty handgun 3d model.glb": {
+  "out": "rusty_handgun",
+  "tris": 2000,
+  "height_m": 0.3,
+  "tex": 512
+ },
+ "sky_craper.glb": {
+  "out": "sky_craper",
+  "tris": 12000,
+  "height_m": 120.0,
+  "tex": 1024
+ },
+ "sniper rifle 3d model.glb": {
+  "out": "sniper_rifle",
+  "tris": 3000,
+  "height_m": 1.2,
+  "tex": 512
+ },
+ "stage-checkpoint.glb": {
+  "out": "stage_checkpoint",
+  "tris": 4000,
+  "height_m": 3.0,
+  "tex": 512
+ },
+ "stone tower house 3d model.glb": {
+  "out": "stone_tower_house",
+  "tris": 8000,
+  "height_m": 10.0,
+  "tex": 512
+ },
+ "street_light.glb": {
+  "out": "street_light",
+  "tris": 1000,
+  "height_m": 6.0,
+  "tex": 512
+ },
+ "swamp pond 3d model.glb": {
+  "out": "swamp_pond",
+  "tris": 4000,
+  "height_m": 0.5,
+  "tex": 512
+ },
+ "thorny bush 3d model.glb": {
+  "out": "thorny_bush",
+  "tris": 1500,
+  "height_m": 1.2,
+  "tex": 512
+ },
+ "undead knight 3d model.glb": {
+  "out": "undead_knight",
+  "tris": 15000,
+  "height_m": 2.4,
+  "tex": 1024
+ },
+ "wood.glb": {
+  "out": "wood",
+  "tris": 1500,
+  "height_m": 0.6,
+  "tex": 512
+ },
+ "wooden bridge 3d model.glb": {
+  "out": "wooden_bridge",
+  "tris": 4000,
+  "height_m": 1.5,
+  "tex": 512
+ },
+ "wooden bridge 3d model-2.glb": {
+  "out": "wooden_bridge_2",
+  "tris": 4000,
+  "height_m": 1.5,
+  "tex": 512
+ },
+ "wooden crate and barrels 3d model.glb": {
+  "out": "wooden_crate_and_barrels",
+  "tris": 2000,
+  "height_m": 1.2,
+  "tex": 512
+ },
+ "wooden signpost 3d model.glb": {
+  "out": "wooden_signpost",
+  "tris": 1000,
+  "height_m": 2.0,
+  "tex": 512
+ }
+}
