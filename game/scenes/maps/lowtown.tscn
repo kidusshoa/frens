@@ -78,6 +78,7 @@ size = Vector3(24, 8, 4)
 [node name="Lowtown" type="Node3D"]
 script = ExtResource("root_script")
 map_name = "Lowtown"
+map_size = 200
 
 [node name="Atmosphere" type="Node3D" parent="."]
 script = ExtResource("atmosphere")

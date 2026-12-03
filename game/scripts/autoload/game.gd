@@ -143,6 +143,7 @@ func _setup_input() -> void:
 	_bind("emote", [KEY_E])
 	_bind("hide", [KEY_C])
 	_bind("heal", [KEY_H])
+	_bind("map", [KEY_M, KEY_TAB])
 
 
 func _bind(action: String, keys: Array, deadzone := 0.5) -> void:

@@ -6,6 +6,7 @@ extends Area3D
 
 
 func _ready() -> void:
+	add_to_group("map_exit")
 	body_entered.connect(_on_body_entered)
 
 

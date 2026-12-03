@@ -16,6 +16,7 @@ var buttons := [
 	{"action": "hide", "label": "HIDE", "anchor": "br", "pos": Vector2(-345, -165), "r": 36.0},
 	{"action": "heal", "label": "HERB", "anchor": "br", "pos": Vector2(-350, -265), "r": 34.0},
 	{"action": "toggle_view", "label": "VIEW", "anchor": "tr", "pos": Vector2(-60, 60), "r": 34.0},
+	{"action": "map", "label": "MAP", "anchor": "tr", "pos": Vector2(-140, 60), "r": 34.0},
 ]
 
 var _stick_finger := -1
@@ -27,6 +28,7 @@ var _button_fingers := {}   # finger index -> action
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	process_mode = Node.PROCESS_MODE_ALWAYS   # so the MAP button still works while the map pauses the game
 	resized.connect(queue_redraw)
 
 
@@ -44,6 +46,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_down(i: int, pos: Vector2) -> void:
+	if get_tree().paused:   # only MAP works while the map is open
+		var m: Dictionary = buttons.filter(func(b: Dictionary) -> bool: return b.action == "map")[0]
+		if pos.distance_to(_center(m)) <= m.r:
+			_button_fingers[i] = "map"
+			Input.action_press("map")
+		return
 	for b in buttons:
 		if pos.distance_to(_center(b)) <= b.r:
 			_button_fingers[i] = b.action

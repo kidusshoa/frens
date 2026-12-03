@@ -3,6 +3,7 @@ extends Node3D
 ## Each map needs: Spawns/Default (Marker3D) and a Player instance.
 
 @export var map_name := "The Bog"
+@export var map_size := 250.0   ## width of the (square, centered) region in meters, for the map screen
 
 
 func _ready() -> void:

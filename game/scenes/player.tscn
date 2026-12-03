@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/fren_animated.glb" id="4_fren"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="6_touch"]
+[ext_resource type="Script" path="res://scripts/ui/world_map.gd" id="7_map"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
 radius = 0.35
@@ -61,3 +62,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("6_touch")
+
+[node name="WorldMap" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_map")

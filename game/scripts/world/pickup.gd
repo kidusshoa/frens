@@ -26,8 +26,12 @@ var _t := randf() * TAU
 
 func _ready() -> void:
 	_build()
-	if not Engine.is_editor_hint() and Game.collected.has(_key()):
+	if Engine.is_editor_hint():
+		return
+	if Game.collected.has(_key()):
 		queue_free()
+	else:
+		add_to_group("map_item")
 
 
 func _key() -> String:

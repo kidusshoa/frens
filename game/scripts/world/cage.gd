@@ -10,6 +10,7 @@ var _open := false
 
 
 func _ready() -> void:
+	add_to_group("map_fren")
 	if Game.freed_frens.has(fren_id):
 		_open_cage(false)
 
@@ -24,6 +25,10 @@ func _process(_delta: float) -> void:
 			_open_cage(true)
 	else:
 		Game.clear_prompt(self)
+
+
+func is_open() -> bool:
+	return _open
 
 
 func _open_cage(announce: bool) -> void:

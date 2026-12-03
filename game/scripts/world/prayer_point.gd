@@ -13,6 +13,8 @@ var _light: OmniLight3D
 
 func _ready() -> void:
 	super._ready()
+	if not Engine.is_editor_hint():
+		add_to_group("map_prayer")
 	_light = OmniLight3D.new()
 	_light.light_color = light_color
 	_light.light_energy = 1.5

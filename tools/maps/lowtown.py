@@ -43,7 +43,8 @@ s.sub_resource("BoxShape3D", "wall_shape", size=vec3(2 * HALF, 20, 2))
 s.sub_resource("BoxShape3D", "exit_shape", size=vec3(24, 8, 4))
 
 # --- Root, atmosphere, ground, bounds ------------------------------------------
-s.node("Lowtown", "Node3D", parent=None, script='ExtResource("root_script")', map_name=q("Lowtown"))
+s.node("Lowtown", "Node3D", parent=None, script='ExtResource("root_script")', map_name=q("Lowtown"),
+       map_size=str(2 * HALF))
 s.node("Atmosphere", "Node3D", script=atmosphere,
        skyline="1.0", spire_bearing_deg="0.0", spire_height="0.42",
        moon_direction=vec3(-0.45, 0.5, -0.74), horizon_warm=color(0.66, 0.44, 0.22),
