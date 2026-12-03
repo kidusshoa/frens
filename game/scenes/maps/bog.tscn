@@ -24,7 +24,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/wooden_crate_and_barrels.glb" id="m_wooden_crate_and_barrels"]
 [ext_resource type="PackedScene" path="res://assets/models/military_cargo.glb" id="m_military_cargo"]
 [ext_resource type="PackedScene" path="res://assets/models/maige_fren_animated.glb" id="m_maige_fren"]
-[ext_resource type="PackedScene" path="res://assets/models/fren_animated.glb" id="m_fren"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_beanie_animated.glb" id="m_fren_beanie"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_rain_animated.glb" id="m_fren_rain"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_scarf_animated.glb" id="m_fren_scarf"]
 [ext_resource type="PackedScene" path="res://assets/models/robot_2_animated.glb" id="m_robot_2"]
 [ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="m_drone"]
 [ext_resource type="PackedScene" path="res://assets/models/crocodile_animated.glb" id="m_crocodile"]
@@ -259,7 +261,7 @@ model = ExtResource("m_frog_nest")
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage"]
 transform = Transform3D(-1, 0, -1.225e-16, 0, 1, 0, 1.225e-16, 0, -1, 0, 0, 0)
 script = ExtResource("npc")
-model = ExtResource("m_fren")
+model = ExtResource("m_fren_scarf")
 collision = false
 visible = false
 
@@ -277,7 +279,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage2"]
 script = ExtResource("npc")
-model = ExtResource("m_fren")
+model = ExtResource("m_fren_rain")
 collision = false
 visible = false
 
@@ -295,7 +297,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage3"]
 script = ExtResource("npc")
-model = ExtResource("m_fren")
+model = ExtResource("m_fren_beanie")
 collision = false
 visible = false
 

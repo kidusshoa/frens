@@ -183,13 +183,16 @@ for item, x, z, model in ITEMS:
     s.node(item.title().replace("_", ""), "Node3D", parent="Items", **props)
 
 # --- Caged frens ----------------------------------------------------------------------
-for name, fid, disp, x, z in (("TruckCage", "lowtown_fren_1", "a fren from the prison truck", 6, -41.5),
-                              ("AlleyCage", "lowtown_fren_2", "a fren hiding in the alley", -11, 13.3),
-                              ("RelayCage", "lowtown_fren_3", "a fren chained at the relay", 22, -54)):
+# Each caged fren wears a different costume (tools/blender/costumes.py). The truck's prisoner
+# still wears the Comfy Pod uniform and the Feed visor.
+for name, fid, disp, x, z, costume in (
+        ("TruckCage", "lowtown_fren_1", "a fren from the prison truck", 6, -41.5, "pod"),
+        ("AlleyCage", "lowtown_fren_2", "a fren hiding in the alley", -11, 13.3, "beanie"),
+        ("RelayCage", "lowtown_fren_3", "a fren chained at the relay", 22, -54, "rain")):
     c = s.node(name, "Node3D", parent="Frens", transform=xform(x, 0, z), script=cage, fren_id=q(fid),
                display_name=q(disp), free_radius="5.0")
     s.node("Cage", "Node3D", parent=c, transform=xform(0, 0, 0, 0, 1.5), script=prop, model=s.model("frog_nest"))
-    s.node("Prisoner", "Node3D", parent=c, script=npc, model=s.model("fren_animated"), collision="false",
+    s.node("Prisoner", "Node3D", parent=c, script=npc, model=s.model("fren_%s_animated" % costume), collision="false",
            visible="false")
 
 # --- Enemies ----------------------------------------------------------------------------

@@ -39,7 +39,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/rusty_handgun.glb" id="m_rusty_handgun"]
 [ext_resource type="PackedScene" path="res://assets/models/sniper_rifle.glb" id="m_sniper_rifle"]
 [ext_resource type="PackedScene" path="res://assets/models/frog_nest.glb" id="m_frog_nest"]
-[ext_resource type="PackedScene" path="res://assets/models/fren_animated.glb" id="m_fren_animated"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_pod_animated.glb" id="m_fren_pod_animated"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_beanie_animated.glb" id="m_fren_beanie_animated"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_rain_animated.glb" id="m_fren_rain_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/robot_2_animated.glb" id="m_robot_2_animated"]
 [ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="m_drone"]
 [ext_resource type="PackedScene" path="res://assets/models/forest_monster_animated.glb" id="m_forest_monster_animated"]
@@ -942,7 +944,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/TruckCage"]
 script = ExtResource("npc")
-model = ExtResource("m_fren_animated")
+model = ExtResource("m_fren_pod_animated")
 collision = false
 visible = false
 
@@ -960,7 +962,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/AlleyCage"]
 script = ExtResource("npc")
-model = ExtResource("m_fren_animated")
+model = ExtResource("m_fren_beanie_animated")
 collision = false
 visible = false
 
@@ -978,7 +980,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/RelayCage"]
 script = ExtResource("npc")
-model = ExtResource("m_fren_animated")
+model = ExtResource("m_fren_rain_animated")
 collision = false
 visible = false
 

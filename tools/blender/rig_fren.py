@@ -4,6 +4,7 @@ Rig and animate Fren, then export for Godot.
   /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/rig_fren.py -- \
       [--src game/assets/models/fren.glb] [--out game/assets/models/fren_animated.glb] \
       [--preview DIR]   # also renders a contact sheet of every animation
+      [--costume pod|beanie|rain|scarf]   # another fren's outfit (see costumes.py)
 
 Fren model facts (from measuring the T-pose mesh, Blender Z-up, Fren faces -Y):
   feet z 0-0.1 | legs 0.1-0.25 | shorts 0.25-0.4 | hoodie 0.4-0.9 | arms at z~0.78 | head 0.9-1.2
@@ -228,15 +229,24 @@ def main():
     ap.add_argument("--src", default="game/assets/models/fren.glb")
     ap.add_argument("--out", default="game/assets/models/fren_animated.glb")
     ap.add_argument("--preview", default="")
+    ap.add_argument("--costume", default="")
     a = ap.parse_args(argv)
 
     mesh = load_mesh(a.src)
     mesh.name = "Fren"
+    acc = None
+    if a.costume:
+        import costumes
+        acc = costumes.apply(mesh, a.costume)
+        if a.out.endswith("/fren_animated.glb"):
+            a.out = a.out.replace("fren_animated", "fren_%s_animated" % a.costume)
     arm = build_armature(BONES, "FrenRig")
     bind(mesh, arm, BONES)
+    if acc:
+        costumes.attach(mesh, acc, a.costume)
     bake_actions(arm, ANIMS)
     if a.preview:
-        render_preview(arm, mesh, ANIMS, a.preview, "fren")
+        render_preview(arm, mesh, ANIMS, a.preview, "fren_" + a.costume if a.costume else "fren")
     export(mesh, arm, a.out)
 
 
