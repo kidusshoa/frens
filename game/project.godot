@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Frens: The Narrow Way"
 config/description="An open-world fren adventure."
-run/main_scene="res://scenes/maps/bog.tscn"
+run/main_scene="res://scenes/maps/lowtown.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
