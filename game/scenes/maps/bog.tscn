@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/world/static_prop.gd" id="prop"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/cage.gd" id="cage"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_with_glass_animated.glb" id="m_specs"]
 [ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://assets/models/rustic_wooden_hut.glb" id="m_rustic_wooden_hut"]
@@ -20,13 +22,13 @@
 [ext_resource type="PackedScene" path="res://assets/models/dead_tree.glb" id="m_dead_tree"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_crate_and_barrels.glb" id="m_wooden_crate_and_barrels"]
 [ext_resource type="PackedScene" path="res://assets/models/military_cargo.glb" id="m_military_cargo"]
-[ext_resource type="PackedScene" path="res://assets/models/maige_fren.glb" id="m_maige_fren"]
-[ext_resource type="PackedScene" path="res://assets/models/fren.glb" id="m_fren"]
-[ext_resource type="PackedScene" path="res://assets/models/robot_2.glb" id="m_robot_2"]
+[ext_resource type="PackedScene" path="res://assets/models/maige_fren_animated.glb" id="m_maige_fren"]
+[ext_resource type="PackedScene" path="res://assets/models/fren_animated.glb" id="m_fren"]
+[ext_resource type="PackedScene" path="res://assets/models/robot_2_animated.glb" id="m_robot_2"]
 [ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="m_drone"]
-[ext_resource type="PackedScene" path="res://assets/models/crocodile.glb" id="m_crocodile"]
-[ext_resource type="PackedScene" path="res://assets/models/armored_warrior.glb" id="m_armored_warrior"]
-[ext_resource type="PackedScene" path="res://assets/models/robot.glb" id="m_robot"]
+[ext_resource type="PackedScene" path="res://assets/models/crocodile_animated.glb" id="m_crocodile"]
+[ext_resource type="PackedScene" path="res://assets/models/armored_warrior_animated.glb" id="m_armored_warrior"]
+[ext_resource type="PackedScene" path="res://assets/models/robot_animated.glb" id="m_robot"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.35, 0.45, 0.55, 1)
@@ -250,7 +252,7 @@ script = ExtResource("prop")
 model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/MaigeCage"]
-script = ExtResource("prop")
+script = ExtResource("npc")
 model = ExtResource("m_maige_fren")
 collision = false
 visible = false
@@ -269,7 +271,7 @@ model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage"]
 transform = Transform3D(-1, 0, -1.225e-16, 0, 1, 0, 1.225e-16, 0, -1, 0, 0, 0)
-script = ExtResource("prop")
+script = ExtResource("npc")
 model = ExtResource("m_fren")
 collision = false
 visible = false
@@ -287,7 +289,7 @@ script = ExtResource("prop")
 model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage2"]
-script = ExtResource("prop")
+script = ExtResource("npc")
 model = ExtResource("m_fren")
 collision = false
 visible = false
@@ -305,7 +307,7 @@ script = ExtResource("prop")
 model = ExtResource("m_frog_nest")
 
 [node name="Prisoner" type="Node3D" parent="Frens/BogFrenCage3"]
-script = ExtResource("prop")
+script = ExtResource("npc")
 model = ExtResource("m_fren")
 collision = false
 visible = false
@@ -314,6 +316,12 @@ visible = false
 transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -8, 0, -36)
 script = ExtResource("prop")
 model = ExtResource("m_military_cargo")
+
+[node name="Specs" type="Node3D" parent="Frens"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -3.5, 0, -3)
+script = ExtResource("npc")
+model = ExtResource("m_specs")
+near_anim = "talk"
 
 [node name="Sentinel1" type="CharacterBody3D" parent="Enemies"]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -26)

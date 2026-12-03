@@ -14,8 +14,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/decaying_tree_log.glb" id="m_decaying_tree_log"]
 [ext_resource type="PackedScene" path="res://assets/models/hanging_vine_branch.glb" id="m_hanging_vine_branch"]
 [ext_resource type="PackedScene" path="res://assets/models/mossy_rock_formation.glb" id="m_mossy_rock_formation"]
-[ext_resource type="PackedScene" path="res://assets/models/forest_monster.glb" id="m_forest_monster"]
-[ext_resource type="PackedScene" path="res://assets/models/forest_monster_2.glb" id="m_forest_monster_2"]
+[ext_resource type="PackedScene" path="res://assets/models/forest_monster_animated.glb" id="m_forest_monster"]
+[ext_resource type="PackedScene" path="res://assets/models/forest_monster_2_animated.glb" id="m_forest_monster_2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.15, 0.2, 0.25, 1)

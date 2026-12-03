@@ -5,6 +5,8 @@ extends CharacterBody3D
 ##   MACHINE  - robots, drones: weak to guns, melee barely scratches them
 ##   BEAST    - gene-forged animals: weak to melee, too fast to shoot well
 ##   ASCENDED - augmented humans: never killed. Melee breaks the augment and frees them.
+## Animated models (<name>_animated.glb from tools/blender/rig_characters.py) play:
+##   idle, walk, run, attack, hit, die  (+ kneel for Ascended). Flying enemies hover in code.
 
 enum Kind { MACHINE, BEAST, ASCENDED }
 
@@ -29,12 +31,18 @@ const WEAKNESS := {
 @export var ranged := false          ## keeps distance and shoots (drones, robots)
 @export var preferred_distance := 9.0
 @export var flies := false           ## hovers at its placed height, no gravity
+@export_range(0.0, 1.0) var hidden_sight_factor := 0.35  ## sight range multiplier when Fren is hidden
+@export_range(0.0, 1.0) var attack_hit_point := 0.55  ## when in the attack animation the blow lands
+@export var run_above_speed := 3.0   ## move speeds above this use the run animation
 
 var hp := 60.0
 var radius := 0.5
 var _cooldown := 0.0
 var _done := false
 var _model_node: Node3D
+var _anim: AnimationPlayer
+var _busy_until := 0.0     ## attack / hit animation playing
+var _hover_t := randf() * TAU
 
 
 func _ready() -> void:
@@ -43,6 +51,13 @@ func _ready() -> void:
 	add_to_group("enemy")
 	hp = max_hp
 	_build_collision()
+	if _model_node:
+		_anim = _model_node.find_child("AnimationPlayer", true, false)
+	if _anim:
+		for n in ["idle", "walk", "run"]:
+			if _anim.has_animation(n):
+				_anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+		_play("idle")
 
 
 func _rebuild_model() -> void:
@@ -81,7 +96,8 @@ func _physics_process(delta: float) -> void:
 	var dist := flat.length()
 	var move := Vector3.ZERO
 
-	if dist < sight_range:
+	var sight := sight_range * (hidden_sight_factor if player.hidden else 1.0)
+	if dist < sight:
 		rotation.y = lerp_angle(rotation.y, atan2(flat.x, flat.z), 6.0 * delta)
 		if ranged:
 			if dist > preferred_distance + 1.0:
@@ -89,13 +105,15 @@ func _physics_process(delta: float) -> void:
 			elif dist < preferred_distance - 2.0:
 				move = -flat.normalized()
 			if _cooldown <= 0.0 and dist < preferred_distance + 4.0:
-				_shoot_at(player)
+				_attack(player, true)
 		else:
 			if dist > attack_range + radius:
 				move = flat.normalized()
 			elif _cooldown <= 0.0:
-				_cooldown = attack_cooldown
-				player.take_damage(attack_damage)
+				_attack(player, false)
+
+	if _busy():
+		move = Vector3.ZERO   # plant feet while swinging / flinching
 
 	velocity.x = move.x * speed
 	velocity.z = move.z * speed
@@ -103,13 +121,61 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0 if is_on_floor() else velocity.y - 22.0 * delta
 	move_and_slide()
 
+	if flies and _model_node:   # hover bob, lean into movement
+		_hover_t += delta * 2.5
+		_model_node.position.y = sin(_hover_t) * 0.15
+		_model_node.rotation.x = lerpf(_model_node.rotation.x, 0.25 if move != Vector3.ZERO else 0.0, 4.0 * delta)
+	if not _busy():
+		if move == Vector3.ZERO:
+			_play("idle")
+		else:
+			_play("run" if speed > run_above_speed and _has("run") else "walk")
 
-func _shoot_at(player: Player) -> void:
+
+## Play the attack animation; the damage lands partway through it.
+func _attack(player: Player, shoot: bool) -> void:
 	_cooldown = attack_cooldown
-	var from := global_position + Vector3.UP * radius
-	var to := player.global_position + Vector3.UP * 0.6
-	ModelUtil.tracer(get_tree().current_scene, from, to, Color(1, 0.2, 0.2))
-	player.take_damage(attack_damage)
+	var length := _play_once("attack")
+	var delay := length * attack_hit_point if length > 0.0 else 0.0
+	_busy_until = _now() + length
+	if delay > 0.0:
+		await get_tree().create_timer(delay).timeout
+	if _done or not is_instance_valid(player):
+		return
+	if shoot:
+		var from := global_position + Vector3.UP * radius * 1.5
+		var to := player.global_position + Vector3.UP * 0.6
+		ModelUtil.tracer(get_tree().current_scene, from, to, Color(1, 0.2, 0.2))
+		player.take_damage(attack_damage)
+	elif global_position.distance_to(player.global_position) <= attack_range + radius + 0.8:
+		player.take_damage(attack_damage)   # only if Fren didn't dodge away
+
+
+# --- Animation ------------------------------------------------------------
+
+func _has(anim_name: String) -> bool:
+	return _anim != null and _anim.has_animation(anim_name)
+
+
+func _play(anim_name: String) -> void:
+	if _has(anim_name) and _anim.assigned_animation != anim_name:
+		_anim.play(anim_name, 0.2)
+
+
+func _play_once(anim_name: String) -> float:
+	if not _has(anim_name):
+		return 0.0
+	_anim.play(anim_name, 0.1)
+	_anim.seek(0.0, true)
+	return _anim.get_animation(anim_name).length
+
+
+func _busy() -> bool:
+	return _now() < _busy_until
+
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
 
 
 ## Called by the player's Combat. Returns false if this weapon can't hurt this enemy.
@@ -121,7 +187,9 @@ func hit(amount: float, weapon_type: String) -> bool:
 		Game.toast("Not people. Use melee to break the augment and free them.")
 		return false
 	hp -= amount * mult
-	if _model_node:
+	if hp > 0.0 and not _busy() and _has("hit"):
+		_busy_until = _now() + _play_once("hit")
+	elif _model_node and not _has("hit"):
 		var t := create_tween()
 		_model_node.scale = Vector3.ONE * (0.9 if mult >= 1.0 else 0.97)
 		t.tween_property(_model_node, "scale", Vector3.ONE, 0.12)
@@ -135,13 +203,22 @@ func hit(amount: float, weapon_type: String) -> bool:
 func _defeat() -> void:
 	_done = true
 	remove_from_group("enemy")
+	velocity = Vector3.ZERO
 	if kind == Kind.ASCENDED:
 		# Freed, not killed: they kneel and the fight leaves them.
 		Game.free_fren("ascended_" + str(get_instance_id()), display_name)
-		var t := create_tween()
-		t.tween_property(self, "rotation:x", -0.35, 0.6)
 		collision_layer = 0
+		if _has("kneel"):
+			_play_once("kneel")
+		else:
+			create_tween().tween_property(self, "rotation:x", -0.35, 0.6)
+		return
+	var fall := _play_once("die")
+	collision_layer = 0
+	var t := create_tween()
+	if fall > 0.0:
+		t.tween_interval(fall + 1.5)   # lie there a moment
+		t.tween_property(self, "scale", Vector3(1, 0.01, 1), 0.4)
 	else:
-		var t := create_tween()
 		t.tween_property(self, "scale", Vector3(1.2, 0.05, 1.2), 0.25)
-		t.tween_callback(queue_free)
+	t.tween_callback(queue_free)
