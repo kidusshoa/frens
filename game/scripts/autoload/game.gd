@@ -4,12 +4,18 @@ extends Node
 signal frens_changed(count: int)
 signal armor_changed
 signal toast_requested(text: String)
+signal inventory_changed
 
 const ARMOR := ["shoes", "belt", "breastplate", "shield", "helmet", "sword"]
 
 var freed_frens: Dictionary = {}   # id -> display name
 var armor: Dictionary = {}          # piece -> true
 var coins := 0
+var inventory: Dictionary = {"dagger": 1}   # item id -> count (see Items.DEFS)
+var collected: Dictionary = {}              # pickup keys already taken, so they stay gone
+var flags: Dictionary = {}                 # one-time story beats already played
+var checkpoint: Dictionary = {}             # {"map": path, "pos": Vector3} from the last prayer
+var _pending_position = null
 var prompt_text := ""               # contextual hint shown by the HUD
 var _prompt_owner: Object = null
 var _pending_spawn := ""
@@ -41,6 +47,52 @@ func free_fren(id: String, display_name: String) -> void:
 	freed_frens[id] = display_name
 	frens_changed.emit(freed_frens.size())
 	toast("You freed " + display_name + "!")
+
+
+# --- Inventory ------------------------------------------------------------
+
+func item_count(id: String) -> int:
+	return inventory.get(id, 0)
+
+
+func has_item(id: String) -> bool:
+	return item_count(id) > 0
+
+
+func add_item(id: String, amount := 1) -> void:
+	inventory[id] = item_count(id) + amount
+	inventory_changed.emit()
+
+
+## Spend `amount` of an item. Returns false (and spends nothing) if there isn't enough.
+func use_item(id: String, amount := 1) -> bool:
+	if item_count(id) < amount:
+		return false
+	inventory[id] = item_count(id) - amount
+	inventory_changed.emit()
+	return true
+
+
+# --- Prayer and respawn ---------------------------------------------------
+
+## Prayer points save here. When Fren falls, he gets up at the last place he prayed.
+func set_checkpoint(pos: Vector3) -> void:
+	checkpoint = {"map": get_tree().current_scene.scene_file_path, "pos": pos}
+
+
+## Fren gets up at the last prayer point in this map, or at the map's start if he hasn't prayed here.
+func respawn() -> void:
+	var here := get_tree().current_scene.scene_file_path
+	if checkpoint.get("map", "") == here:
+		_pending_position = checkpoint.pos
+	get_tree().reload_current_scene.call_deferred()
+
+
+## Used by Map: a respawn position overrides spawn markers. Null if none.
+func take_position():
+	var p = _pending_position
+	_pending_position = null
+	return p
 
 
 # --- Maps -----------------------------------------------------------------
@@ -90,6 +142,7 @@ func _setup_input() -> void:
 	_bind("toggle_view", [KEY_V])
 	_bind("emote", [KEY_E])
 	_bind("hide", [KEY_C])
+	_bind("heal", [KEY_H])
 
 
 func _bind(action: String, keys: Array, deadzone := 0.5) -> void:

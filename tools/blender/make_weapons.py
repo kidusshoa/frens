@@ -96,3 +96,18 @@ export("weapon_handgun", [
     box("grip", (0.028, 0.045, 0.1), (0, 0.0, -0.02), grip),
     box("trigger_guard", (0.008, 0.04, 0.025), (0, -0.04, 0.0), gunmetal),
 ])
+
+# Hunting rifle: ~1.05 m, grip at origin, barrel forward (-Y), stock back (+Y), scope on top.
+wood = mat("rifle_wood", (0.32, 0.18, 0.09), rough=0.7)
+tape = mat("tape", (0.55, 0.5, 0.4), rough=0.95)
+export("weapon_rifle", [
+    box("stock", (0.04, 0.32, 0.09), (0, 0.2, -0.01), wood, taper=(1.0, 1.3)),
+    box("grip", (0.035, 0.05, 0.09), (0, 0.02, -0.02), wood),
+    box("receiver", (0.045, 0.22, 0.06), (0, -0.1, 0.04), gunmetal),
+    box("forend", (0.045, 0.28, 0.045), (0, -0.33, 0.025), wood),
+    box("wrap", (0.05, 0.06, 0.05), (0, -0.3, 0.025), tape),
+    box("wrap2", (0.045, 0.05, 0.1), (0, 0.15, -0.01), tape),
+    cyl("barrel", 0.011, 0.55, (0, -0.48, 0.055), gunmetal),
+    cyl("scope", 0.018, 0.24, (0, -0.1, 0.1), gunmetal),
+    cyl("scope_lens", 0.024, 0.04, (0, -0.22, 0.1), gunmetal),
+])

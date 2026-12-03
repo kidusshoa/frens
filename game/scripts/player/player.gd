@@ -80,6 +80,8 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("emote"):
 		_emote()
+	if Input.is_action_just_pressed("heal"):
+		use_herb()
 
 	_update_animation()
 
@@ -175,7 +177,18 @@ func heal(amount: int) -> void:
 
 func die() -> void:
 	Game.toast("Fren fell... get up.")
-	get_tree().reload_current_scene.call_deferred()
+	Game.respawn()
+
+
+## Eat a healing herb (HERB button / H).
+func use_herb() -> void:
+	if hp >= max_hp:
+		Game.toast("Already feeling fine.")
+	elif Game.use_item("herbs"):
+		heal(35)
+		Game.toast("Bitter... but better.")
+	else:
+		Game.toast("No herbs left.")
 
 
 ## A smug little hop. Laughter breaks the Feed's trance (cages listen for "emote").

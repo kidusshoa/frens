@@ -34,6 +34,8 @@ const WEAKNESS := {
 @export_range(0.0, 1.0) var hidden_sight_factor := 0.35  ## sight range multiplier when Fren is hidden
 @export_range(0.0, 1.0) var attack_hit_point := 0.55  ## when in the attack animation the blow lands
 @export var run_above_speed := 3.0   ## move speeds above this use the run animation
+@export_enum("auto", "none", "bullets", "shells", "herbs") var drop := "auto"   ## auto: machines drop bullets, beasts herbs
+@export_range(0.0, 1.0) var drop_chance := 0.6
 
 var hp := 60.0
 var radius := 0.5
@@ -213,6 +215,7 @@ func _defeat() -> void:
 		else:
 			create_tween().tween_property(self, "rotation:x", -0.35, 0.6)
 		return
+	_drop_loot()
 	var fall := _play_once("die")
 	collision_layer = 0
 	var t := create_tween()
@@ -222,3 +225,15 @@ func _defeat() -> void:
 	else:
 		t.tween_property(self, "scale", Vector3(1.2, 0.05, 1.2), 0.25)
 	t.tween_callback(queue_free)
+
+
+func _drop_loot() -> void:
+	var item := drop
+	if item == "auto":
+		item = {Kind.MACHINE: "bullets", Kind.BEAST: "herbs"}.get(kind, "none")
+	if item == "none" or randf() > drop_chance:
+		return
+	var p := Pickup.new()
+	p.item = item
+	get_parent().add_child(p)
+	p.global_position = global_position

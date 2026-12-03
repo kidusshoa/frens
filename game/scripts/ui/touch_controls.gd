@@ -14,6 +14,7 @@ var buttons := [
 	{"action": "emote", "label": "EMOTE", "anchor": "br", "pos": Vector2(-235, -205), "r": 40.0},
 	{"action": "sprint", "label": "RUN", "anchor": "br", "pos": Vector2(-340, -60), "r": 36.0},
 	{"action": "hide", "label": "HIDE", "anchor": "br", "pos": Vector2(-345, -165), "r": 36.0},
+	{"action": "heal", "label": "HERB", "anchor": "br", "pos": Vector2(-350, -265), "r": 34.0},
 	{"action": "toggle_view", "label": "VIEW", "anchor": "tr", "pos": Vector2(-60, 60), "r": 34.0},
 ]
 
