@@ -31,7 +31,7 @@ These rules keep the story and the gameplay consistent:
 ### The Frens
 | Character | Model | Role |
 |---|---|---|
-| **Fren** | `fren.glb`, `fren_blanket.glb` (intro) | Our hero. A lazy, comfy, kind-hearted swamp frog in a red hoodie. Not brave, not strong, not chosen for any reason he can see. That is the point. |
+| **Fren** | `fren_animated.glb`, `fren_blanket.glb` (intro, in his pod) | Our hero. A lazy, comfy, kind-hearted swamp frog in a red hoodie. Not brave, not strong, not chosen for any reason he can see. That is the point. |
 | **Brother Maige** | `maige_fren.glb` | An old stargazer in a purple robe of stars, last of a line of frog *magi* who once followed a star to a manger. Keeper of the last scroll. Mentor. Speaks in riddles and bad puns. He was once court astronomer to the Ascendancy, read their charts, saw where they led, and walked away. |
 | **Specs** | `fren_with_glass.glb` | A nervous genius fren, freed from a Spire lab in Act II. Rebuilds Fren's car, upgrades weapons, and hacks the Feed. Doubts everything, especially God, and gets the most honest arc in the game. |
 | **The Freed Frens** | *(new assets needed)* | Every caged fren you free returns to the Bog and rebuilds it. The hub grows visibly as you progress. |
@@ -63,13 +63,22 @@ These rules keep the story and the gameplay consistent:
 Open world with an act spine. Act I is linear (tutorial). Act II opens the map: four regions in any order, each holding one piece of the **Armor of God** (Ephesians 6:10–18). Act III unlocks once all four are found.
 
 ### PROLOGUE: "Feels Good Man"
-*Location: Fren's hut in the Bog (`rustic wooden hut`, `fren_blanket`)*
+*Location: LOWTOWN, the old city under the Spire (`scenes/maps/lowtown.tscn`). Models: `comfy_pod_block`, `city_block_*`, `feed_screen`, `military_cargo`, `car_van`, `antena_tower`, `stage_checkpoint`, `fren_blanket`*
 
-- Open on Fren, cocooned in his blanket, scrolling The Feed on a cracked phone. A Feed ad chirps: *"The Ascendancy: You'll own nothing. You'll feel nothing. Feels good, man."* Fren: "...feels good man."
-- He falls asleep. Time-lapse: the swamp outside his window drains, the frog nests empty, machines come and go. Fren sleeps through all of it.
-- Silence. The phone dies. In the dark, a voice that isn't from the Feed: **"Fren. Get up."**
-- He gets up. The world outside is grey mud, dead lily pads, and a cargo container (`military_cargo`) with tiny frog hands gripping the bars.
-- **Tutorial:** move, jump (frogs jump high), first emote (the classic smug face, which makes a caged fren laugh, breaking the Feed's trance), free your first fren.
+When the Ascendancy drained the swamp, the frens were "relocated" into **Comfy Pods**: capsule housing stacked along Pod Row in Lowtown, the ruined district at the foot of the Spire. Each pod has a Feed screen and a blanket.
+
+- Open on Fren, cocooned in his blanket in his pod, scrolling The Feed. The billboards outside chirp: *"You'll own nothing. You'll feel nothing. Feels good, man."* Fren: "...feels good man."
+- He falls asleep. Time-lapse: the pods around him empty one by one, trucks come and go. Fren sleeps through all of it.
+- Silence. The Feed goes quiet. In the dark, a voice that isn't the Feed: **"Fren. Get up."**
+- He crawls out of his pod. On the floor: **Grandma's cross**, which he hid from the Feed years ago. He puts it on.
+- **Tutorial in the streets** (Lowtown, small map, about 200 m):
+  - Move, jump, hide from a **Watcher** drone patrolling Main Street.
+  - Find the **rusty handgun** in a wrecked police van (Sentinels are machines: shoot them).
+  - Pray at a **roadside cross** in a walled courtyard (heals and saves).
+  - First emote, at the **prison truck** in the plaza: the classic smug face makes a caged fren laugh, breaking the Feed's trance. First fren freed. Two more are hidden in the city.
+  - Optional: the **hunting rifle** in a crashed helicopter by the Feed relay tower.
+  - The **Ascendancy checkpoint** on the north road is held by an **Ascended Enforcer**: the first lesson that people are not killed. Break the augment and he kneels.
+- Fren walks out north on the old road, toward the drained Bog, where Brother Maige is waiting.
 
 ### ACT I: "The Drained Swamp"
 *Region: THE BOG (hub). Models: swamp pond, lily_pad, frog-nest, mushroom, wooden bridges, boat, rustic hut, old wooden fence, wood, forest swamp patch*
@@ -151,6 +160,9 @@ Open world with an act spine. Act I is linear (tutorial). Act II opens the map: 
 | Fren car / boat | Vehicles unlocked by Specs and found in the Marsh |
 | Coins (`coin.glb`) | "Lilycoins," spent at the hub for upgrades |
 | Weapons (`rusty handgun`, `sniper rifle`, `ancient dagger`) | For machines and beasts only. Against Ascended they become non-lethal |
+| Ammo (bullets, heavy shells) | Scavenged from the old world. Machines drop bullets |
+| Healing herbs | Bog herbs; beasts sometimes drop them. Prayer heals fully |
+| Grandma's cross | Fren's keepsake from the prologue. Lore, not a power-up |
 | Checkpoints (`stage-checkpoint.glb`) | Ascendancy control nodes. Capture them to liberate a region |
 | Treasure chests | Scrolls (lore + scripture), coins, cosmetics |
 
@@ -182,6 +194,7 @@ Each region is its own scene, loaded through a transition (walking out the edge 
 
 | Map | Size | Notes |
 |---|---|---|
+| Lowtown (prologue) | Small, ~200 m | The old city under the Spire. Pod Row, Main Street, the plaza, the checkpoint |
 | The Bog (hub) | Medium, ~250 m | Grows as frens are freed |
 | The Thornwood | Medium, ~300 m | Dense, dark, vertical trees. Short sight lines |
 | The Rust Flats | **Large**, ~600 m | Open highway, the car is needed, antenna towers |

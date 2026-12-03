@@ -111,3 +111,17 @@ currently holds simple placeholders from `tools/blender/make_weapons.py`. Genera
 
 ## ⚠️ Pepe likeness
 Pepe the Frog is owned by Matt Furie, who has enforced the copyright (e.g., the 2019 Infowars settlement). Before publishing to the App Store or Play Store, make Fren an **original frog design** (own face shape, eyes, outfit). The name "Fren" and the meme spirit are fine.
+
+## Procedural city kit (`tools/blender/make_city.py`)
+Built from boxes with flat-colored materials (no textures). Front faces Godot +Z.
+| Model | Size | Use |
+|---|---|---|
+| `city_block_a` / `_b` / `_c` / `_d` | 14x10 m, 5 floors / 9x9 m, 7 floors / 18x9 m, 2 floors / 12x12 m, 4 floors | Ruined concrete blocks with broken corners, boarded or Feed-lit windows, moss and rebar |
+| `comfy_pod_block` | 17 m wide, 3 levels | Ascendancy capsule housing. Fren's pod is bottom-left (dark window) |
+| `feed_screen` | 6.8 m wide, 9 m tall | Billboard. Slogan text is a Label3D at (0, 6.8, 0.25) |
+| `rubble_pile`, `broken_wall`, `street_barrier` | | Street clutter and cover |
+| `road_tile`, `sidewalk_tile` | 20 m long | Street surface (no collision needed) |
+
+## Item icons
+`game/assets/ui/items/*.png` are cut from `docs/art/accessories_sheet.png` (256 px each):
+dagger, rune_sword, handgun, rifle, bullets, shells, herbs, cross.

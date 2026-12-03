@@ -11,10 +11,15 @@ assets/3d/            raw Meshy/Tripo models (huge, gitignored; keep a backup)
 tools/blender/        optimize_glb.py (raw → mobile), preview.py, asset_targets.json
                       rig_fren.py (skeleton + all of Fren's animations), make_weapons.py
                       rig_characters.py + rig_anims.py (every other character), riglib.py (shared)
+                      make_city.py (procedural city kit: ruined blocks, Comfy Pods, Feed screens, roads)
+tools/maps/           lowtown.py (generates scenes/maps/lowtown.tscn), tscn.py (scene writer)
+docs/art/             mood references: world_mood.png (sky/tone), accessories_sheet.png (item icons)
 game/                 the Godot project (open game/project.godot)
   assets/models/      optimized models (generated; safe to delete and regenerate)
   scenes/player.tscn  Fren + camera + combat + touch UI
-  scenes/maps/        one scene per region (bog.tscn, thornwood.tscn, ...)
+  assets/ui/items/    item icons cut from docs/art/accessories_sheet.png
+  scenes/maps/        one scene per region: lowtown.tscn (start), bog.tscn, thornwood.tscn
+  shaders/            storm_sky.gdshader (the dark-fantasy sky)
   scripts/            game code
 ```
 
@@ -50,6 +55,29 @@ Each entry in its `CHARACTERS` table gives the joint positions, the style (sword
 In the game, `enemy.gd` plays these automatically. The blow lands at **Attack Hit Point** in the attack animation, and Ascended enemies kneel when freed.
 `scripts/world/npc.gd` (Brother Maige, Specs, freed frens) loops idle, talks when Fren comes near, and cheers when a fren is freed.
 
+## The world's look
+Every map has one **Atmosphere** node (`scripts/world/atmosphere.gd`). It builds the storm sky, the moonlight, fog, glow and lightning.
+Tune each region in the Inspector: horizon colors, cloud cover, fog, the distant **skyline** / **treeline**, and where the **Spire** stands on the horizon.
+
+## Lowtown (the first map)
+Generated from `tools/maps/lowtown.py`, so edit positions there, then run `python3 tools/maps/lowtown.py`. Don't hand-edit the .tscn.
+To rebuild the city models: `/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/make_city.py` (add `-- --only city_block_a` to rebuild one piece).
+
+## Items
+Defined in `scripts/items/items.gd`; Fren's counts live in `Game.inventory`.
+To place one in a map, add a `Node3D` with `scripts/world/pickup.gd`, then pick the **Item** (and optionally a **Model** to show under the floating icon).
+| Item | Use |
+|---|---|
+| Ancient Dagger | Melee (start) |
+| Sword of the Spirit | Melee, replaces the dagger (Act III) |
+| Rusty Handgun | Uses bullets. Auto-aims in third person |
+| Hunting Rifle | Uses heavy shells. Long range, slow, heavy hits |
+| Bullets / Heavy Shells | Ammo. Machines drop bullets |
+| Healing Herbs | +35 HP (HERB button / H). Beasts drop them |
+| Grandma's Cross | Keepsake from the prologue |
+
+Prayer points (`scripts/world/prayer_point.gd`) heal fully. If Fren falls, he gets up at the last one he used in that map.
+
 ## Controls
 | Action | Touch | Keyboard |
 |---|---|---|
@@ -57,6 +85,7 @@ In the game, `enemy.gd` plays these automatically. The blow lands at **Attack Hi
 | Look | drag on the right side | mouse drag |
 | Jump / double jump | JUMP | Space |
 | Attack | HIT | J |
+| Eat a healing herb | HERB | H |
 | Fists → blade → gun | SWAP | Q |
 | Third-person ↔ POV | VIEW | V |
 | Emote (frees caged frens) | EMOTE | E |

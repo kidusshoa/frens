@@ -39,7 +39,72 @@ func _tap(action: String) -> void:
 		await _wait(3)
 
 
+func _teleport(pos: Vector3, yaw := 0.0) -> void:
+	_player().global_position = pos
+	_player().velocity = Vector3.ZERO
+	_player().cam_rig.yaw = yaw
+	await _wait(25)
+
+
 func _run() -> void:
+	await _lowtown_tour()
+	await _bog_tour()
+	get_tree().quit()
+
+
+## The prologue map: wake up, items, prayer, a rescue, the rifle, lightning, walk out north.
+func _lowtown_tour() -> void:
+	await _wait(150)
+	await _shot("L01_wake")
+	await _teleport(_player().global_position, PI)   # look back at Pod Row
+	await _shot("L02_pod_row")
+	await _teleport(Vector3(0, 0.2, 52))
+	await _shot("L03_main_street")
+	await _teleport(Vector3(-5.5, 0.2, 17))            # walk onto the handgun and bullets
+	await _teleport(Vector3(-5.5, 0.2, 14.5))
+	print("[autotest] inventory: ", Game.inventory)
+	await _shot("L04_handgun")
+	await _teleport(Vector3(29, 0.2, -15))
+	_player().take_damage(30)
+	await _tap("emote")
+	await _wait(20)
+	print("[autotest] prayed: hp ", _player().hp, " checkpoint ", Game.checkpoint)
+	await _shot("L05_prayer")
+	await _teleport(Vector3(6, 0.2, -38))
+	await _tap("emote")
+	await _wait(30)
+	print("[autotest] freed: ", Game.freed_frens)
+	await _shot("L06_plaza")
+	await _teleport(Vector3(-18, 0.2, -55))
+	await _teleport(Vector3(-21, 0.2, -52), PI * 0.75)
+	for _i in 2:   # dagger -> handgun -> rifle
+		await _tap("swap_weapon")
+	print("[autotest] weapon: ", _player().combat.weapon_name(), " shells ", Game.item_count("shells"))
+	await _tap("attack")
+	await _wait(5)
+	await _shot("L07_rifle")
+	await _teleport(Vector3(0, 0.2, -66))
+	var atmo := get_tree().current_scene.get_node("Atmosphere") as Atmosphere
+	atmo.strike()
+	await _wait(3)
+	await _shot("L08_lightning_checkpoint")
+	await _wait(60)
+	await _teleport(Vector3(0, 0.2, 75), PI)
+	await _shot("L09_spire_view")
+	await _teleport(Vector3(0, 0.2, -92))   # walk out north
+	await _teleport(Vector3(0, 0.2, -97))
+	await _wait(60)
+	print("[autotest] map after exit: ", get_tree().current_scene.name)
+	await _shot("L10_bog_arrival")
+
+
+func _bog_tour() -> void:
+	if get_tree().current_scene.name != "Bog":
+		Game.travel("res://scenes/maps/bog.tscn")
+		await _wait(60)
+	# Same loadout as the original Bog test: dagger + handgun.
+	Game.inventory = {"dagger": 1, "handgun": 1, "bullets": 99}
+	Game.travel("res://scenes/maps/bog.tscn")
 	await _wait(90)
 	await _shot("01_idle")
 
@@ -147,4 +212,3 @@ func _run() -> void:
 	await _wait(120)
 	await _shot("12_thornwood")
 	print("[autotest] map: ", get_tree().current_scene.name)
-	get_tree().quit()
