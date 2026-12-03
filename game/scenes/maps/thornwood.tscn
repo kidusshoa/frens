@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/map.gd" id="map"]
+[ext_resource type="Script" path="res://scripts/world/atmosphere.gd" id="atmosphere"]
 [ext_resource type="Script" path="res://scripts/world/static_prop.gd" id="prop"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/cage.gd" id="cage"]
@@ -16,24 +17,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/mossy_rock_formation.glb" id="m_mossy_rock_formation"]
 [ext_resource type="PackedScene" path="res://assets/models/forest_monster_animated.glb" id="m_forest_monster"]
 [ext_resource type="PackedScene" path="res://assets/models/forest_monster_2_animated.glb" id="m_forest_monster_2"]
-
-[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
-sky_top_color = Color(0.15, 0.2, 0.25, 1)
-sky_horizon_color = Color(0.25, 0.3, 0.25, 1)
-ground_horizon_color = Color(0.25, 0.3, 0.25, 1)
-
-[sub_resource type="Sky" id="sky"]
-sky_material = SubResource("sky_mat")
-
-[sub_resource type="Environment" id="env"]
-background_mode = 2
-sky = SubResource("sky")
-ambient_light_source = 3
-ambient_light_energy = 0.9
-tonemap_mode = 2
-fog_enabled = true
-fog_light_color = Color(0.25, 0.3, 0.25, 1)
-fog_density = 0.012
 
 [sub_resource type="StandardMaterial3D" id="ground_mat"]
 albedo_color = Color(0.16, 0.2, 0.1, 1)
@@ -56,14 +39,17 @@ size = Vector3(24, 8, 4)
 script = ExtResource("map")
 map_name = "The Thornwood"
 
-[node name="Environment" type="WorldEnvironment" parent="."]
-environment = SubResource("env")
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
-light_energy = 0.6
-shadow_enabled = true
-directional_shadow_max_distance = 60.0
+[node name="Atmosphere" type="Node3D" parent="."]
+script = ExtResource("atmosphere")
+treeline = 1.0
+spire_height = 0.22
+horizon_warm = Color(0.42, 0.36, 0.22, 1)
+horizon_sick = Color(0.24, 0.42, 0.24, 1)
+cloud_cover = 0.75
+moon_energy = 0.55
+fog_color = Color(0.1, 0.14, 0.1, 1)
+fog_density = 0.03
+lightning_interval = Vector2(9, 22)
 
 [node name="Ground" type="StaticBody3D" parent="."]
 
