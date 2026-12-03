@@ -39,6 +39,20 @@ Each pose is a list of joint angles. Edit them, then rebuild and get a preview s
 /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/rig_fren.py -- --preview /tmp/fren
 ```
 
+### Other frens' costumes
+Caged and freed frens are Fren in other outfits, with all of his animations:
+| Costume | Look | File |
+|---|---|---|
+| pod | off-white Comfy Pod uniform + the Feed's glowing visor | `fren_pod_animated.glb` |
+| beanie | purple hoodie + mustard knit beanie | `fren_beanie_animated.glb` |
+| rain | yellow raincoat + rain hat | `fren_rain_animated.glb` |
+| scarf | teal hoodie + striped red scarf | `fren_scarf_animated.glb` |
+```
+/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/rig_fren.py -- --costume beanie
+```
+To add one, add an entry to `COSTUMES` in `tools/blender/costumes.py`. Each entry sets the hoodie and shorts colours and an accessory.
+Build costumes one at a time: several Blender runs rendering previews at once can stall each other.
+
 ## Other characters' animations
 `tools/blender/rig_characters.py` rigs every other character into `<name>_animated.glb`.
 Each entry in its `CHARACTERS` table gives the joint positions, the style (sword, claw, shoot, punch, heavy) and the animation set from `rig_anims.py`:
@@ -76,6 +90,24 @@ To place one in a map, add a `Node3D` with `scripts/world/pickup.gd`, then pick 
 | Healing Herbs | +35 HP (HERB button / H). Beasts drop them |
 | Grandma's Cross | Keepsake from the prologue |
 
+## Health and falling
+- Fren's health bar is at the top left. A hit flashes the screen edges red, and they pulse when health is low.
+- Hurt enemies show a bar over their heads. For Ascended enemies the bar is cyan: their augment, not their life.
+- When Fren falls, the screen fades and he gets up in the same map with full health and 3 seconds of protection.
+  He gets up at the last prayer cross or freed fren, otherwise where he entered the map. The map is not reloaded.
+
+## Sound
+Sound effects are synthesized by `python3 tools/audio/make_sfx.py` into `game/assets/audio/sfx/`:
+footsteps (4 variants), handgun, rifle, empty click, sword swing, punch swing, hits on flesh and metal,
+robot lasers, hurt, heal and pickup. Play one with `Sfx.play_at(node, "gun_handgun")` (`scripts/audio/sfx.gd`).
+To change a sound, edit its recipe and re-run. To use recorded sounds instead, drop a `.wav` with the same name in that folder.
+
+## Map screen
+`scripts/ui/world_map.gd` (in `player.tscn`) shows a minimap in the corner and a full map on MAP.
+The picture is a top-down snapshot of the level taken when the map loads, so new props show up automatically.
+Each map's root sets **Map Size** (the square region in meters). Markers come from node groups:
+`map_fren` (cages), `map_prayer`, `map_item` (pickups not yet taken) and `map_exit`.
+
 Prayer points (`scripts/world/prayer_point.gd`) heal fully. If Fren falls, he gets up at the last one he used in that map.
 
 ## Controls
@@ -86,6 +118,7 @@ Prayer points (`scripts/world/prayer_point.gd`) heal fully. If Fren falls, he ge
 | Jump / double jump | JUMP | Space |
 | Attack | HIT | J |
 | Eat a healing herb | HERB | H |
+| Region map (pauses) | MAP | M / Tab |
 | Fists → blade → gun | SWAP | Q |
 | Third-person ↔ POV | VIEW | V |
 | Emote (frees caged frens) | EMOTE | E |
